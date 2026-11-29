@@ -158,6 +158,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px
 .days button{padding:7px 0;border-radius:9px;background:#232d3b;font-size:12px;font-weight:700;color:var(--mu)}
 .days button.on{background:var(--te);color:#0b1a12}
 .wview h2{font-size:22px}
+.whead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;width:100%;min-height:56px;padding:10px 2px;text-align:left;font-size:18px;font-weight:800;line-height:1.25;color:var(--tx)}
+.whead-title{font-size:18px}
+.whead-sum{font-size:16px;font-weight:700;color:var(--te)}
 .wlead{font-size:16px;line-height:1.35;color:var(--mu);margin-top:4px}
 .wday{padding:12px 0;border-top:1px solid #232d3b}
 .wday-h b{font-size:20px;line-height:1.2}
@@ -226,6 +229,7 @@ const FALLBACK=["deadbug", "multipresse"];
 "use strict";
 /* Franz Fitness: Daten nur lokal. Schlüssel bleibt franz-fitness-app-v1, damit alte Einträge erhalten bleiben. */
 const KEY = "franz-fitness-app-v1";
+const WEEK_OPEN_KEY = "franz-fitness-week-open";
 const CAL = "tag1-2026-11-20";
 const START = new Date(2026, 10, 16); // Montag der Woche 1
 const TAG1 = new Date(2026, 10, 20); // Freitag 20.11.2026, offizieller Start, Einheit A
@@ -1011,7 +1015,29 @@ function vHeute() {
 function planBlurb(w) {
   return "Plan: " + planSlots(w).map(sl => fmtL(wDate(w, sl.d)) + " " + unitAt(w, sl.s)).join(", ");
 }
+function weekOpen() {
+  try { return localStorage.getItem(WEEK_OPEN_KEY) === "1"; } catch (e) { return false; }
+}
+function setWeekOpen(on) {
+  try { localStorage.setItem(WEEK_OPEN_KEY, on ? "1" : "0"); } catch (e) {}
+}
+function weekSummary(w) {
+  const start = wDate(w, 0);
+  return weekSess(w).map(se => {
+    const i = Math.round((shownDate(se) - start) / 864e5);
+    const name = i >= 0 && i <= 6 ? DAYN[i] : DAYN[(shownDate(se).getDay() + 6) % 7];
+    return name + " " + se.unit + (isDone(se.w, se.s) ? " ✓" : "");
+  }).join(" · ");
+}
 function vWeekAssign(w) {
+  const open = weekOpen();
+  const sum = weekSummary(w);
+  let h = `<div class="card wview${open ? "" : " shut"}">
+    <button type="button" class="whead" data-wtoggle aria-expanded="${open ? "true" : "false"}">
+      <span class="whead-title">Wochenansicht Woche ${w} ${open ? "▾" : "▸"}</span>
+      <span class="whead-sum">${esc(sum)}</span>
+    </button>`;
+  if (!open) return h + `</div>`;
   const slots = weekSess(w);
   const start = wDate(w, 0);
   const byDay = {};
@@ -1022,8 +1048,8 @@ function vWeekAssign(w) {
     else (byDay[i] = byDay[i] || []).push(se);
   });
   const parked = (S.archive && S.archive.openSets) || [];
-  let h = `<div class="card wview"><h2>Wochenansicht</h2>
-    <div class="wlead">Woche ${w}, ${fmt(start)} bis ${fmt(wDate(w, 6))}. ${esc(planBlurb(w))}.</div>
+  h += `<div class="wbody">
+    <div class="wlead">${fmt(start)} bis ${fmt(wDate(w, 6))}. ${esc(planBlurb(w))}.</div>
     <div class="wlead">Die Vorgabe ist der Plan. Tippe Training A oder B und wähle den Tag. Das bleibt auf diesem Gerät gespeichert.</div>`;
   if (parked.length) h += `<div class="keepnote">Sätze von einem anderen Tag bleiben unter Mehr bei Frühere Einträge gespeichert.</div>`;
   for (let i = 0; i < 7; i++) h += weekDayBlock(w, i, byDay[i] || []);
@@ -1032,7 +1058,7 @@ function vWeekAssign(w) {
     outside.forEach(se => { h += weekUnitControls(w, se, Math.round((shownDate(se) - start) / 864e5)); });
     h += `</div>`;
   }
-  return h + `</div>`;
+  return h + `</div></div>`;
 }
 function weekDayBlock(w, i, list) {
   const date = wDate(w, i);
@@ -1295,7 +1321,7 @@ function guide(id) {
 function setLog(k, id, j, field, val) { S.logs[k] = S.logs[k] || {}; const a = S.logs[k][id] = S.logs[k][id] || []; a[j] = a[j] || {}; a[j][field] = val; }
 document.addEventListener("click", ev => {
   if (ev.target.closest("a[href]")) return;
-  const t = ev.target.closest("[data-tab],[data-open],[data-wk],[data-guide],[data-zoom],[data-set],[data-add],[data-finish],[data-act],[data-coreex],[data-coreshow],[data-wkopen],[data-gow],[data-pw],[data-we],[data-shift],[data-unshift],[data-export],[data-reset],[data-close],[data-wunit],#tstop,#tplus,#tstart,#tskip,#tfull,#tclose,#zclose,#zin,#zout,#zboth,#zstart,#zend,#modal");
+  const t = ev.target.closest("[data-tab],[data-open],[data-wk],[data-guide],[data-zoom],[data-set],[data-add],[data-finish],[data-act],[data-coreex],[data-coreshow],[data-wkopen],[data-gow],[data-pw],[data-we],[data-shift],[data-unshift],[data-export],[data-reset],[data-close],[data-wunit],[data-wtoggle],#tstop,#tplus,#tstart,#tskip,#tfull,#tclose,#zclose,#zin,#zout,#zboth,#zstart,#zend,#modal");
   if (!t) return;
   const d = t.dataset;
   if (t.id === "modal") { if (ev.target.id === "modal") $("#modal").classList.remove("on"); return; }
@@ -1311,6 +1337,7 @@ document.addEventListener("click", ev => {
   if (t.id === "zout") { Z.scale = Math.max(1, +(Z.scale - 0.35).toFixed(2)); paintZoom(); return; }
   if (t.id === "zboth" || t.id === "zstart" || t.id === "zend") { Z.mode = t.id === "zstart" ? "start" : t.id === "zend" ? "end" : "both"; Z.scale = 1; paintZoom(); return; }
   if (d.zoom) { openZoom(d.zoom); return; }
+  if (d.wtoggle !== undefined) { setWeekOpen(!weekOpen()); render(); return; }
   if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.open) { openK = d.open; render(); $("#sess").scrollIntoView({ behavior: "smooth" }); return; }
   if (d.wk) { weekPick = +d.wk; openK = weekPick + ":0"; render(); return; }
