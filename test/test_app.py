@@ -229,6 +229,165 @@ with sync_playwright() as p:
     ok("Berlin: Dienstag 0:30 bleibt Dienstag, UTC wäre Montag", ber["utc"] == "2026-11-23" and ber["localDate"] == 24 and ber["localWd"] == 2 and ber["stampD"] == 24 and ber["earlyDate"] == 24 and ber["earlyWd"] == 2, json.dumps(ber))
     ok("Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist", ber["storedDate"] == 24 and ber["storedWd"] == 2 and ber["rawDay"] == 24 and ber["rawLog"] == 20, json.dumps(ber))
     b.close()
+sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+ok("Service Worker Cache ist franz-fitness-v9", 'const C="franz-fitness-v9"' in sw)
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    dev = dict(p.devices["iPhone SE"])
+    ctx = b.new_context(**dev, timezone_id="Europe/Berlin", locale="de-DE")
+    pg = ctx.new_page()
+    e3 = []
+    pg.on("console", lambda m: e3.append(m.type + ": " + m.text) if m.type == "error" else None)
+    pg.on("pageerror", lambda e: e3.append("pageerror: " + str(e)))
+    pg.goto(URL + "?heute=2026-11-29")
+    pg.wait_for_timeout(500)
+    plan = pg.evaluate("""() => ({
+      rows: [...document.querySelectorAll("[data-wrow]")].map(e => e.getAttribute("data-wrow")),
+      mon: (document.querySelector('[data-wrow="2026-11-23"]') || {}).innerText || "",
+      tue: (document.querySelector('[data-wrow="2026-11-24"]') || {}).innerText || "",
+      text: document.querySelector(".wview").innerText,
+      overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+      fonts: {
+        day: parseFloat(getComputedStyle(document.querySelector(".wview .wday b")).fontSize),
+        btn: parseFloat(getComputedStyle(document.querySelector(".wview .seg button")).fontSize),
+        sel: parseFloat(getComputedStyle(document.querySelector(".wview select")).fontSize),
+        h: parseFloat(getComputedStyle(document.querySelector(".wview .seg button")).minHeight)
+      }
+    })""")
+    ok("Wochenansicht zeigt alle 7 Tage", plan["rows"] == ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"], " ".join(plan["rows"]))
+    ok("Vorgabe ist der Plan, Montag A und Dienstag Ruhetag", "Plan: Mo 23.11. A, Mi 25.11. B, Sa 28.11. A" in plan["text"] and "Training A" in plan["mon"] and "Ruhetag" in plan["tue"], plan["mon"][:80])
+    ok("iPhone SE ohne seitliches Scrollen", plan["overflow"], str(plan["overflow"]))
+    ok("Wochenansicht groß lesbar", plan["fonts"]["day"] >= 18 and plan["fonts"]["btn"] >= 18 and plan["fonts"]["sel"] >= 18 and plan["fonts"]["h"] >= 44, str(plan["fonts"]))
+    fri = pg.evaluate("""() => {
+      const t = new Date(2026, 10, 27, 21, 30).getTime();
+      const s = FF.S();
+      s.logs["2:2"] = {kh_bank: [{kg: 10, r: 12, done: true, t: t}, {kg: 12, r: 12, done: true, t: t + 1000}]};
+      FF.save();
+      return t;
+    }""")
+    pg.goto(URL + "?heute=2026-11-27")
+    pg.wait_for_timeout(400)
+    pg.click('[data-finish="2:2"]')
+    pg.wait_for_timeout(400)
+    done = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      return {d: raw.done["2:2"].d, m: raw.done["2:2"].m, from: raw.done["2:2"].from, kg: raw.logs["2:2"].kh_bank[0].kg, key: !!raw.logs};
+    }""")
+    ok("Abschluss nimmt den Tag des ersten Satzes, nicht die Uhr beim Tippen", done["d"] == 27 and done["m"] == 11 and done["from"] == "sets" and done["kg"] == 10, str(done))
+    pg.goto(URL + "?heute=2026-11-29")
+    pg.wait_for_timeout(300)
+    pg.evaluate("""() => {
+      const fri = new Date(2026, 10, 27, 18, 0).getTime();
+      const sat = new Date(2026, 10, 28, 0, 20).getTime();
+      const tue = new Date(2026, 10, 24, 18, 0).getTime();
+      const s = FF.S();
+      s.set.we = "so";
+      s.set.place = {};
+      s.set.unit = {};
+      s.done = {
+        "2:0": {t: sat, y: 2026, m: 11, d: 28},
+        "2:1": {t: tue, y: 2026, m: 11, d: 24}
+      };
+      s.logs = {
+        "2:0": {kh_bank: [
+          {kg: 10, r: 12, done: true, t: fri},
+          {kg: 12, r: 12, done: true, t: fri + 1000},
+          {kg: 16, r: 12, done: true, t: fri + 2000},
+          {kg: 18, r: 10, done: true, t: fri + 3000}
+        ]},
+        "2:1": {hammer: [{kg: 12, r: 10, done: true, t: tue}]},
+        "2:2": {kh_bank: [
+          {kg: 10, r: 12, done: true, t: fri},
+          {kg: 12, r: 12, done: true, t: fri},
+          {kg: 14, r: 12, done: true, t: fri},
+          {kg: 16, r: 10, done: true, t: fri}
+        ]}
+      };
+      FF.save();
+    }""")
+    pg.reload()
+    pg.wait_for_timeout(500)
+    pg.reload()
+    pg.wait_for_timeout(400)
+    state = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      const buttons = [...document.querySelectorAll(".grid3 [data-open]")].map(b => b.innerText.replace(/\\s+/g, " ").trim());
+      const sun = document.querySelector("#sess").innerText;
+      const parked = (raw.archive && raw.archive.openSets) || [];
+      const parkedKg = parked.some(p => (p.sets || []).some(x => x && x.kg === 14));
+      return {
+        buttons, sunHasBank: sun.includes("Kurzhantel Bankdrücken"),
+        sunChecks: document.querySelectorAll("#sess .ok.on").length,
+        sunUnit: FF.sess(2, 2).unit,
+        fri: raw.done["2:0"] && raw.done["2:0"].d,
+        heavy: raw.logs["2:0"].kh_bank[3].kg,
+        tue: raw.logs["2:1"].hammer[0].kg,
+        parkedKg, parkedN: parked.length,
+        hero: document.querySelector(".hero").innerText
+      };
+    }""")
+    ok("Woche 2 steht chronologisch Di, Fr, So", state["buttons"][0].startswith("Di 24.11.") and state["buttons"][1].startswith("Fr 27.11.") and state["buttons"][2].startswith("So 29.11."), " | ".join(state["buttons"]))
+    ok("Freitag bleibt A mit den echten Sätzen, Sonntag wird B ohne fremde Haken", "A" in state["buttons"][1] and state["sunUnit"] == "B" and not state["sunHasBank"] and state["sunChecks"] == 0 and state["heavy"] == 18 and state["tue"] == 12, str(state))
+    ok("Fremde Sätze bleiben gespeichert und werden nicht doppelt abgelegt", state["parkedKg"] and state["parkedN"] == 1, str(state["parkedN"]))
+    ok("Sonntag ist heute Einheit B", "Heute: Einheit B" in state["hero"], state["hero"][:120])
+    pg.select_option('[data-wday="2:0"]', "3")
+    pg.wait_for_timeout(300)
+    moved = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      const buttons = [...document.querySelectorAll(".grid3 [data-open]")].map(b => b.innerText.replace(/\\s+/g, " ").trim());
+      return {place: raw.set.place["2:0"], from: raw.done["2:0"].from, d: raw.done["2:0"].d, kg: raw.logs["2:0"].kh_bank[3].kg, buttons};
+    }""")
+    ok("Erledigte Einheit lässt sich auf Donnerstag legen, Sätze bleiben", moved["place"] == 3 and moved["from"] == "user" and moved["d"] == 26 and moved["kg"] == 18 and any(t.startswith("Do 26.11.") for t in moved["buttons"]), str(moved))
+    pg.reload()
+    pg.wait_for_timeout(400)
+    stuck = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      return raw.done["2:0"].d === 26 && raw.done["2:0"].from === "user" && raw.logs["2:0"].kh_bank[0].kg === 10;
+    }""")
+    ok("Eigenes Datum bleibt nach Neuladen, auch wenn die Sätze früher sind", stuck)
+    pg.select_option('[data-wday="2:0"]', "4")
+    pg.wait_for_timeout(300)
+    pg.click('[data-open="2:0"]')
+    pg.wait_for_timeout(200)
+    pg.locator('[data-when="2:0"]').fill("2026-11-27")
+    pg.wait_for_timeout(300)
+    dated = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      const on = document.querySelector('[data-wrow="2026-11-27"] [data-wunit="2:0|A"]').classList.contains("on");
+      return {d: raw.done["2:0"].d, from: raw.done["2:0"].from, place: raw.set.place["2:0"], on, kg: raw.logs["2:0"].kh_bank[3].kg};
+    }""")
+    ok("Datum ändern setzt Freitag und lässt die Sätze stehen", dated["d"] == 27 and dated["from"] == "user" and dated["place"] == 4 and dated["on"] and dated["kg"] == 18, str(dated))
+    pg.click('[data-open="2:2"]')
+    pg.wait_for_timeout(200)
+    pg.click('[data-wrow="2026-11-29"] [data-wunit="2:2|A"]')
+    pg.wait_for_timeout(250)
+    asA = pg.evaluate("""() => ({
+      unit: FF.sess(2, 2).unit,
+      bank: document.querySelector("#sess").innerText.includes("Kurzhantel Bankdrücken"),
+      checks: document.querySelectorAll("#sess .ok.on").length,
+      stored: (JSON.parse(localStorage.getItem("franz-fitness-app-v1")).set.unit || {})["2:2"]
+    })""")
+    ok("Offene Einheit lässt sich auf A stellen, ohne die alten Haken zu zeigen", asA["unit"] == "A" and asA["bank"] and asA["checks"] == 0 and asA["stored"] == "A", str(asA))
+    pg.click('[data-wrow="2026-11-29"] [data-wunit="2:2|B"]')
+    pg.wait_for_timeout(250)
+    asB = pg.evaluate("""() => ({
+      unit: FF.sess(2, 2).unit,
+      bank: document.querySelector("#sess").innerText.includes("Kurzhantel Bankdrücken"),
+      b: document.querySelector("#sess").innerText.includes("Hammercurl") || document.querySelector("#sess").innerText.includes("Schrägbank")
+    })""")
+    ok("Offene Einheit wieder auf Training B", asB["unit"] == "B" and not asB["bank"] and asB["b"], str(asB))
+    pg.click('[data-wunit="2:0|B"]')
+    pg.wait_for_timeout(200)
+    kept = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      return raw.logs["2:0"].kh_bank[3].kg === 18 && raw.set.unit["2:0"] === "B" && raw.done["2:0"].unit === "B";
+    }""")
+    ok("Buchstabe einer erledigten Einheit ändert sich, die Sätze bleiben im Speicher", kept)
+    ok("Keine Fehler in Wochenansicht", not e3, "; ".join(e3))
+    ctx.close()
+    b.close()
+
 print("\n%d von %d bestanden" % (sum(r[1] for r in res), len(res)))
 json.dump(res, open(ROOT / "test" / "ergebnis.json", "w"), ensure_ascii=False, indent=1)
 if not all(r[1] for r in res):

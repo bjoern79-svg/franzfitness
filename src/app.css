@@ -143,3 +143,18 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
 .days button{padding:7px 0;border-radius:9px;background:#232d3b;font-size:12px;font-weight:700;color:var(--mu)}
 .days button.on{background:var(--te);color:#0b1a12}
+.wview h2{font-size:22px}
+.wlead{font-size:16px;line-height:1.35;color:var(--mu);margin-top:4px}
+.wday{padding:12px 0;border-top:1px solid #232d3b}
+.wday-h b{font-size:20px;line-height:1.2}
+.wunit{margin-top:8px}
+.wunit-name{font-size:18px;font-weight:800}
+.wview .seg{margin-top:8px}
+.wview .seg button,.wview select,.when,#sess .seg button{min-height:52px;font-size:18px;font-weight:800}
+.wview .seg button{white-space:normal;line-height:1.1;padding:8px 4px}
+.grid3 .btn{min-width:0}
+.wview select,.when{width:100%;max-width:100%}
+.rest{font-size:18px;font-weight:700;color:var(--mu);padding:4px 0 2px}
+.biglabel{display:block;font-size:18px;font-weight:800;margin:12px 0 6px}
+.keepnote{font-size:16px;line-height:1.35;color:var(--am);background:#2a2412;border-radius:10px;padding:8px 10px;margin-top:8px}
+#sess .seg button{min-height:52px;font-size:18px;font-weight:800}

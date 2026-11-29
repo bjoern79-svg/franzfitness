@@ -157,6 +157,21 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
 .days button{padding:7px 0;border-radius:9px;background:#232d3b;font-size:12px;font-weight:700;color:var(--mu)}
 .days button.on{background:var(--te);color:#0b1a12}
+.wview h2{font-size:22px}
+.wlead{font-size:16px;line-height:1.35;color:var(--mu);margin-top:4px}
+.wday{padding:12px 0;border-top:1px solid #232d3b}
+.wday-h b{font-size:20px;line-height:1.2}
+.wunit{margin-top:8px}
+.wunit-name{font-size:18px;font-weight:800}
+.wview .seg{margin-top:8px}
+.wview .seg button,.wview select,.when,#sess .seg button{min-height:52px;font-size:18px;font-weight:800}
+.wview .seg button{white-space:normal;line-height:1.1;padding:8px 4px}
+.grid3 .btn{min-width:0}
+.wview select,.when{width:100%;max-width:100%}
+.rest{font-size:18px;font-weight:700;color:var(--mu);padding:4px 0 2px}
+.biglabel{display:block;font-size:18px;font-weight:800;margin:12px 0 6px}
+.keepnote{font-size:16px;line-height:1.35;color:var(--am);background:#2a2412;border-radius:10px;padding:8px 10px;margin-top:8px}
+#sess .seg button{min-height:52px;font-size:18px;font-weight:800}
 </style>
 </head>
 <body>
@@ -308,8 +323,37 @@ function doneValue(v) {
   }
   return null;
 }
+function setDay(x) {
+  if (!x || typeof x !== "object") return null;
+  if (typeof x.day === "string") {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x.day);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  if (typeof x.t === "number" && isFinite(x.t)) return localDay(x.t);
+  return null;
+}
+function earliestSetDay(k) {
+  let min = null;
+  const lg = (S.logs && S.logs[k]) || {};
+  Object.keys(lg).forEach(id => (lg[id] || []).forEach(x => {
+    if (!x || !x.done) return;
+    const day = setDay(x);
+    if (day && (!min || day < min)) min = day;
+  }));
+  return min;
+}
+/* Eigener Tag aus der Wochenansicht oder vom Datum. 0 ist Montag, also nicht über truthy prüfen. */
+function placedDate(se) {
+  const p = S.set && S.set.place;
+  if (!se || !p || !Object.prototype.hasOwnProperty.call(p, se.k)) return null;
+  const d = +p[se.k];
+  if (!(d >= 0 && d <= 6)) return null;
+  return wDate(se.w, d);
+}
 function shownDate(se) {
   if (!se) return null;
+  const placed = placedDate(se);
+  if (placed) return placed;
   const info = doneValue(S.done[se.k]);
   return info ? info.date : se.date;
 }
@@ -321,15 +365,52 @@ function planSlots(w) {
   return [{ s: 0, d: 0 }, { s: 1, d: 2 }, { s: 2, d: third }];
 }
 function unitAt(w, s) { const n = w === 1 ? s : 2 + (w - 2) * 3 + s; return n % 2 === 0 ? "A" : "B"; }
-function sess(w, s) {
+function baseSess(w, s) {
   const slot = planSlots(w).find(x => x.s === s);
   if (!slot) return null;
   const k = w + ":" + s, sh = S.set.shift[k];
-  let d = sh !== undefined ? sh : slot.d;
-  const u = unitAt(w, s);
-  return { k, w, s, d, date: wDate(w, d), unit: u, plan: u, note: "", shifted: sh !== undefined };
+  const d = sh !== undefined ? sh : slot.d;
+  const plan = unitAt(w, s);
+  return { k, w, s, d, date: wDate(w, d), planD: slot.d, planDate: wDate(w, slot.d), unit: plan, plan, note: "", shifted: sh !== undefined };
 }
-function weekSess(w) { return planSlots(w).map(sl => sess(w, sl.s)); }
+/* Offene Einheiten folgen dem zuletzt wirklich erledigten Buchstaben.
+   Erledigte Einheiten behalten ihren Buchstaben. Eintrag unter set.unit gewinnt. */
+let _letters = false;
+function letterMap() {
+  if (_letters) return {};
+  _letters = true;
+  try {
+    const all = [];
+    for (let w = 1; w <= TOTAL; w++) planSlots(w).forEach(sl => { const se = baseSess(w, sl.s); if (se) all.push(se); });
+    all.sort((a, b) => shownDate(a) - shownDate(b) || a.w - b.w || a.s - b.s);
+    const map = {};
+    let prev = null;
+    all.forEach(se => {
+      const manual = S.set.unit && S.set.unit[se.k];
+      const stored = S.done[se.k];
+      let u;
+      if (manual === "A" || manual === "B") u = manual;
+      else if (stored && typeof stored === "object" && (stored.unit === "A" || stored.unit === "B")) u = stored.unit;
+      else if (stored) u = unitAt(se.w, se.s);
+      else if (prev === "A") u = "B";
+      else if (prev === "B") u = "A";
+      else u = unitAt(se.w, se.s);
+      map[se.k] = u;
+      prev = u;
+    });
+    return map;
+  } finally { _letters = false; }
+}
+function sess(w, s) {
+  const se = baseSess(w, s);
+  if (!se) return null;
+  const map = letterMap();
+  if (map[se.k]) se.unit = map[se.k];
+  return se;
+}
+function weekSess(w) {
+  return planSlots(w).map(sl => sess(w, sl.s)).filter(Boolean).sort((a, b) => shownDate(a) - shownDate(b) || a.s - b.s);
+}
 function rir(w) { return w === 12 ? "3" : w <= 3 ? "2 bis 3" : "1 bis 2"; }
 function setsFor(w, s, idx, u) {
   const def = UNITS[u][idx];
@@ -401,12 +482,133 @@ function migrate() {
   S.cal = CAL;
   save();
 }
+/* Abschlusszeit ist oft nach Mitternacht. Der Tag der Einheit ist der lokale Tag des ersten Satzes.
+   Eine eigene Wahl (from "user" oder Wochenansicht) wird nie überschrieben. */
+function repairDoneDates() {
+  let changed = false;
+  Object.keys(S.done || {}).forEach(k => {
+    if (S.set.place && Object.prototype.hasOwnProperty.call(S.set.place, k)) return;
+    const v = S.done[k];
+    if (v && typeof v === "object" && v.from === "user") return;
+    const started = earliestSetDay(k);
+    if (!started) return;
+    const info = doneValue(v);
+    if (!info || info.date.getTime() === started.getTime() || started > info.date) return;
+    let auto = typeof v === "number";
+    if (v && typeof v === "object") {
+      const clock = typeof v.t === "number" ? localDay(v.t) : null;
+      auto = !!(clock && clock.getTime() === info.date.getTime());
+    }
+    if (!auto) return;
+    const next = { t: info.t != null ? info.t : started.getTime(), y: started.getFullYear(), m: started.getMonth() + 1, d: started.getDate(), from: "sets" };
+    if (v && typeof v === "object" && (v.unit === "A" || v.unit === "B")) next.unit = v.unit;
+    S.done[k] = next;
+    changed = true;
+  });
+  return changed;
+}
+/* Sätze einer offenen Einheit, die an einem früheren anderen Tag gesetzt wurden, gehören nicht zum heutigen Tag.
+   Sie bleiben im Archiv, die Einheit selbst wird nicht gelöscht. */
+function parkForeignSets() {
+  let changed = false;
+  const t = today();
+  for (let w = 1; w <= TOTAL; w++) {
+    planSlots(w).forEach(sl => {
+      const k = w + ":" + sl.s;
+      if (S.done[k]) return;
+      const se = baseSess(w, sl.s);
+      const lg = S.logs[k];
+      if (!se || !lg) return;
+      Object.keys(lg).forEach(id => {
+        const arr = lg[id] || [];
+        const foreign = [], keep = [];
+        arr.forEach(x => {
+          const day = x && x.done ? setDay(x) : null;
+          const stray = day && day < t && !same(day, se.planDate) && !same(day, shownDate(se));
+          if (stray) foreign.push(x); else keep.push(x);
+        });
+        if (!foreign.length) return;
+        S.archive = S.archive || {};
+        S.archive.openSets = S.archive.openSets || [];
+        S.archive.openSets.push({ k, id, sets: foreign });
+        if (keep.length) lg[id] = keep; else delete lg[id];
+        changed = true;
+      });
+      if (!Object.keys(lg).length) delete S.logs[k];
+    });
+  }
+  return changed;
+}
+function repairSessions() {
+  ensureShape();
+  const dates = repairDoneDates();
+  const parked = parkForeignSets();
+  if (dates || parked) save();
+}
+function finishStamp(k, se) {
+  const stamp = stampDone();
+  const placed = se ? placedDate(se) : null;
+  if (placed) {
+    stamp.y = placed.getFullYear(); stamp.m = placed.getMonth() + 1; stamp.d = placed.getDate(); stamp.from = "user";
+  } else {
+    const started = earliestSetDay(k);
+    if (started) { stamp.y = started.getFullYear(); stamp.m = started.getMonth() + 1; stamp.d = started.getDate(); stamp.from = "sets"; }
+  }
+  const manual = S.set.unit && S.set.unit[k];
+  stamp.unit = (manual === "A" || manual === "B") ? manual : (se && se.unit) || "A";
+  return stamp;
+}
+function syncDoneDate(k, date) {
+  if (!S.done[k]) return;
+  const prev = S.done[k];
+  const info = doneValue(prev);
+  const obj = (prev && typeof prev === "object") ? Object.assign({}, prev) : {};
+  obj.t = info && typeof info.t === "number" ? info.t : (typeof prev === "number" ? prev : date.getTime());
+  obj.y = date.getFullYear(); obj.m = date.getMonth() + 1; obj.d = date.getDate(); obj.from = "user";
+  const manual = S.set.unit && S.set.unit[k];
+  if (manual === "A" || manual === "B") obj.unit = manual;
+  else if (prev && prev.unit) obj.unit = prev.unit;
+  S.done[k] = obj;
+}
+function applyPlace(k, dayIndex) {
+  dayIndex = +dayIndex;
+  if (!(dayIndex >= 0 && dayIndex <= 6)) return;
+  const parts = k.split(":").map(Number);
+  const w = parts[0];
+  const me = baseSess(w, parts[1]);
+  if (!me) return;
+  const origin = Math.round((shownDate(me) - wDate(w, 0)) / 864e5);
+  if (origin === dayIndex) return;
+  const dest = wDate(w, dayIndex);
+  const occ = [];
+  planSlots(w).forEach(sl => {
+    const o = baseSess(w, sl.s);
+    if (!o || o.k === k) return;
+    if (same(shownDate(o), dest)) occ.push(o);
+  });
+  S.set.place = S.set.place || {};
+  S.set.place[k] = dayIndex;
+  syncDoneDate(k, dest);
+  if (occ.length === 1 && origin >= 0 && origin <= 6) {
+    S.set.place[occ[0].k] = origin;
+    syncDoneDate(occ[0].k, wDate(w, origin));
+  }
+}
+function setUnitLetter(k, letter) {
+  if (letter !== "A" && letter !== "B") return;
+  S.set.unit = S.set.unit || {};
+  S.set.unit[k] = letter;
+  if (S.done[k] && typeof S.done[k] === "object") S.done[k].unit = letter;
+}
 function repRange(id) { const m = (EXD[id].wdh || "").match(/(\d+)\s*bis\s*(\d+)/); return m ? [+m[1], +m[2]] : [8, 12]; }
 
 /* ---------- Speicher ---------- */
 function blank() { return { v: 1, set: { we: "sa", shift: {} }, done: {}, logs: {}, act: {}, meas: {}, seen: [], lvl: 0, okSeen: [], core: {}, coreSeen: [] }; }
 function ensureShape() {
   if (!S.set || typeof S.set !== "object") S.set = { we: "sa", shift: {} };
+  if (!S.set.shift || typeof S.set.shift !== "object") S.set.shift = {};
+  if (!S.set.place || typeof S.set.place !== "object" || Array.isArray(S.set.place)) S.set.place = {};
+  if (!S.set.unit || typeof S.set.unit !== "object" || Array.isArray(S.set.unit)) S.set.unit = {};
   if (!S.act || typeof S.act !== "object" || Array.isArray(S.act)) S.act = {};
   if (!S.logs || typeof S.logs !== "object" || Array.isArray(S.logs)) S.logs = {};
   if (!S.done || typeof S.done !== "object" || Array.isArray(S.done)) S.done = {};
@@ -463,16 +665,13 @@ function stats() {
   return { weekStreak, bestWeek, sessStreak, total: ss.filter(Boolean).length };
 }
 function e1rm(kg, r) { return kg * (1 + r / 30); }
-function allLogs() { // chronologisch: [{k,w,s,date,id,sets}] Datum ist der lokale Tag der Einheit, nicht der Plan-Tag
+function allLogs() { // chronologisch: [{k,w,s,date,id,sets}] Datum ist der angezeigte lokale Tag der Einheit
   const out = [];
   Object.keys(S.logs).forEach(k => { const [w, s] = k.split(":").map(Number); const se = sess(w, s); if (!se) return;
     Object.keys(S.logs[k]).forEach(id => {
       const sets = (S.logs[k][id] || []).filter(x => x && x.done);
       if (!sets.length) return;
-      const info = doneValue(S.done[k]);
-      const times = sets.map(x => x.t).filter(t => typeof t === "number" && isFinite(t));
-      const date = info ? info.date : (times.length ? localDay(Math.min.apply(null, times)) : se.date);
-      out.push({ k, w, s, date, id, sets });
+      out.push({ k, w, s, date: shownDate(se), id, sets });
     }); });
   return out.sort((a, b) => a.date - b.date || a.w - b.w || a.s - b.s);
 }
@@ -485,7 +684,13 @@ function records() { // Bestleistung = neues Hoechstgewicht bei mindestens unter
     if (!b || top.kg > b.kg || (top.kg === b.kg && top.r > b.r)) best[L.id] = { kg: top.kg, r: top.r, date: L.date }; });
   return { best, prs, firstSet };
 }
-function countSets() { let n = 0; Object.values(S.logs).forEach(o => Object.values(o).forEach(a => a.forEach(x => { if (x && x.done) n++; }))); return n; }
+function countSets() {
+  let n = 0;
+  const add = a => { if (Array.isArray(a)) a.forEach(x => { if (x && x.done) n++; }); };
+  Object.values(S.logs).forEach(o => { if (o && typeof o === "object") Object.values(o).forEach(add); });
+  ((S.archive && S.archive.openSets) || []).forEach(p => add(p.sets));
+  return n;
+}
 function xpInfo() {
   let x = 0; const b = {};
   const add = (k, n) => { b[k] = (b[k] || 0) + n * XP[k]; x += n * XP[k]; };
@@ -549,7 +754,7 @@ function interp(pts, w) { for (let i = 1; i < pts.length; i++) { const a = pts[i
 /* ---------- UI Helfer ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let tab = "heute", openK = null, viewWeek = null, strengthEx = "kh_bank", progWeek = null, coreFocus = null;
+let tab = "heute", openK = null, viewWeek = null, weekPick = null, strengthEx = "kh_bank", progWeek = null, coreFocus = null;
 let Z = { id: null, mode: "both", scale: 1 };
 const CUE = {
   kh_bank: ["An der Brust", "Nach oben drücken"],
@@ -625,9 +830,10 @@ function paintZoom() {
 }
 function closeZoom() { $("#zoom").classList.remove("on"); document.body.style.overflow = ""; }
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
-function lastSets(id, beforeK) { // letzte Einheit mit dieser Uebung vor beforeK
+function lastSets(id, beforeK) { // letzte Einheit mit dieser Uebung vor dem angezeigten Tag, nicht vor dem Plantag
   const se = beforeK ? sess(...beforeK.split(":").map(Number)) : null;
-  const L = allLogs().filter(l => l.id === id && l.k !== beforeK && (!se || l.date <= se.date));
+  const cut = se ? shownDate(se) : null;
+  const L = allLogs().filter(l => l.id === id && l.k !== beforeK && (!cut || l.date <= cut));
   return L.length ? L[L.length - 1] : null;
 }
 function progressHint(id, sets, n) {
@@ -779,34 +985,94 @@ function vHeute() {
   }
   if (w0 > TOTAL) h += `<div class="card hero"><div class="big">Plan geschafft! 🎉</div><div class="sm">21 Wochen sind vorbei. Schau in Fortschritt und Erfolge, was du erreicht hast.</div></div>`;
   const w = Math.min(TOTAL, Math.max(1, w0));
-  const ws = weekSess(w); let cur = t >= TAG1 ? ws.find(x => same(x.date, t)) : null;
-  let next = null; if (!cur) { for (let ww = (t < TAG1 ? 1 : w); ww <= Math.min(TOTAL, (t < TAG1 ? 1 : w) + 1) && !next; ww++) next = weekSess(ww).find(x => x.date >= t && !isDone(x.w, x.s)); }
+  const ws = weekSess(w); let cur = t >= TAG1 ? ws.find(x => same(shownDate(x), t)) : null;
+  let next = null; if (!cur) { for (let ww = (t < TAG1 ? 1 : w); ww <= Math.min(TOTAL, (t < TAG1 ? 1 : w) + 1) && !next; ww++) next = weekSess(ww).find(x => shownDate(x) >= t && !isDone(x.w, x.s)); }
   let sel = openK ? sess(...openK.split(":").map(Number)) : null;
   if (!sel) sel = cur || next || ws[0];
   if (t >= TAG1 && w0 >= 1 && w0 <= TOTAL) {
     h += `<div class="card hero">${same(t, TAG1) ? '<div class="chip g" style="margin-bottom:8px">Tag 1 / Start 20.11.2026</div>' : ""}<div class="row sp"><div><div class="sm mu">${fmtL(t)} · Woche ${w} von 21 · ${phase(w)}</div>
     <div class="big">${cur ? "Heute: " + unitName(cur.unit) : "Heute trainingsfrei"}</div>
-    <div class="sm" style="margin-top:4px">${cur ? (isDone(cur.w, cur.s) ? "Erledigt ✅ Stark!" : "Früh vor der Arbeit, ca. 60 Minuten.") : next ? "Nächste Einheit: " + fmtL(next.date) + ", " + unitName(next.unit) : "Diese Woche ist durch."}</div></div>
+    <div class="sm" style="margin-top:4px">${cur ? (isDone(cur.w, cur.s) ? "Erledigt ✅ Stark!" : "Früh vor der Arbeit, ca. 60 Minuten.") : next ? "Nächste Einheit: " + fmtL(shownDate(next)) + ", " + unitName(next.unit) : "Diese Woche ist durch."}</div></div>
     ${unitBadge(cur ? cur.unit : next ? next.unit : "A")}</div>
     ${NOTES[w] ? `<div class="note">${esc(NOTES[w])}</div>` : ""}<div class="quote">„${esc(SPRUECHE[w - 1])}“</div></div>`;
   }
   h += coreBar();
-  // Einheiten der Woche
-  const wsel = sel.w;
-  h += `<div class="card"><h2>Einheiten Woche ${wsel}</h2><div class="grid3">` + weekSess(wsel).map(x => `<button class="btn ${x.k === sel.k ? "" : "sec"}" data-open="${x.k}" style="flex-direction:column;gap:0;padding:8px 4px">
-    <span style="font-size:13px">${fmtL(shownDate(x))}</span><span>${unitName(x.unit).replace("Einheit ", "")}${isDone(x.w, x.s) ? " ✅" : ""}</span></button>`).join("") + `</div>
+  const wsel = weekPick == null ? w : weekPick;
+  h += vWeekAssign(wsel);
+  // Einheiten der Woche, chronologisch nach dem angezeigten Tag
+  h += `<div class="card"><h2>Einheiten Woche ${wsel}</h2><div class="grid3">` + weekSess(wsel).map(x => `<button class="btn ${x.k === sel.k ? "" : "sec"}" data-open="${x.k}" style="flex-direction:column;gap:2px;padding:10px 4px;min-height:64px">
+    <span style="font-size:16px">${fmtL(shownDate(x))}</span><span style="font-size:18px">${unitName(x.unit).replace("Einheit ", "")}${isDone(x.w, x.s) ? " ✅" : ""}</span></button>`).join("") + `</div>
     <div class="row sp" style="margin-top:8px"><button class="btn sec" data-wk="${Math.max(1, wsel - 1)}">◀ Woche</button><span class="sm mu">${fmt(wDate(wsel, 0))} bis ${fmt(wDate(wsel, 6))}</span><button class="btn sec" data-wk="${Math.min(TOTAL, wsel + 1)}">Woche ▶</button></div></div>`;
   h += vSession(sel);
   h += vCore();
   h += vActs(Math.min(TOTAL, Math.max(1, w0 < 1 ? 1 : w0)), t);
   return h;
 }
+function planBlurb(w) {
+  return "Plan: " + planSlots(w).map(sl => fmtL(wDate(w, sl.d)) + " " + unitAt(w, sl.s)).join(", ");
+}
+function vWeekAssign(w) {
+  const slots = weekSess(w);
+  const start = wDate(w, 0);
+  const byDay = {};
+  const outside = [];
+  slots.forEach(se => {
+    const i = Math.round((shownDate(se) - start) / 864e5);
+    if (i < 0 || i > 6) outside.push(se);
+    else (byDay[i] = byDay[i] || []).push(se);
+  });
+  const parked = (S.archive && S.archive.openSets) || [];
+  let h = `<div class="card wview"><h2>Wochenansicht</h2>
+    <div class="wlead">Woche ${w}, ${fmt(start)} bis ${fmt(wDate(w, 6))}. ${esc(planBlurb(w))}.</div>
+    <div class="wlead">Die Vorgabe ist der Plan. Tippe Training A oder B und wähle den Tag. Das bleibt auf diesem Gerät gespeichert.</div>`;
+  if (parked.length) h += `<div class="keepnote">Sätze von einem anderen Tag bleiben unter Mehr bei Frühere Einträge gespeichert.</div>`;
+  for (let i = 0; i < 7; i++) h += weekDayBlock(w, i, byDay[i] || []);
+  if (outside.length) {
+    h += `<div class="wday"><div class="wday-h"><b>Außerhalb dieser Woche</b></div>`;
+    outside.forEach(se => { h += weekUnitControls(w, se, Math.round((shownDate(se) - start) / 864e5)); });
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+function weekDayBlock(w, i, list) {
+  const date = wDate(w, i);
+  let h = `<div class="wday" data-wrow="${ymdStr(date)}"><div class="wday-h"><b>${DAYL[i]} ${fmt(date)}</b></div>`;
+  if (!list.length) h += `<div class="rest">Ruhetag</div>`;
+  else list.forEach(se => { h += weekUnitControls(w, se, i); });
+  return h + `</div>`;
+}
+function weekUnitControls(w, se, selected) {
+  const done = isDone(se.w, se.s);
+  const opts = DAYL.map((name, di) => `<option value="${di}"${di === selected ? " selected" : ""}>${name} ${fmt(wDate(w, di))}</option>`).join("");
+  return `<div class="wunit" data-wunitrow="${se.k}">
+    <div class="row sp"><span class="wunit-name">Einheit ${esc(se.unit)}</span>${done ? '<span class="chip g">erledigt</span>' : ""}</div>
+    <div class="seg">
+      <button type="button" data-wunit="${se.k}|A" class="${se.unit === "A" ? "on" : ""}" aria-label="Training A">Training A</button>
+      <button type="button" data-wunit="${se.k}|B" class="${se.unit === "B" ? "on" : ""}" aria-label="Training B">Training B</button>
+    </div>
+    <label class="biglabel" for="wd-${se.k}">Tag</label>
+    <select id="wd-${se.k}" data-wday="${se.k}" aria-label="Tag für diese Einheit">${opts}</select>
+  </div>`;
+}
 function vSession(se) {
   const u = se.unit, list = UNITS[u], lg = S.logs[se.k] || {};
   const when = shownDate(se);
-  const planNote = isDone(se.w, se.s) && !same(when, se.date) ? " · Plan war " + fmtL(se.date) : "";
+  const planRef = se.planDate || se.date;
+  const planNote = isDone(se.w, se.s) && !same(when, planRef) ? " · Plan war " + fmtL(planRef) : "";
   let h = `<div class="card" id="sess"><div class="row sp"><div class="row">${unitBadge(u)}<div><h2 style="margin:0">${unitName(u)}</h2><div class="sm mu">${DAYL[(when.getDay() + 6) % 7]} ${fmt(when)} · RIR ${u === "H" ? "1 bis 2" : rir(se.w)}${se.w === 12 && u !== "H" ? " · Deload" : ""}${planNote}</div></div></div>
   ${isDone(se.w, se.s) ? '<span class="chip g">erledigt</span>' : ""}</div>`;
+  if (!isDone(se.w, se.s) && u !== "H") {
+    h += `<div class="seg" style="margin-top:10px">
+      <button type="button" data-wunit="${se.k}|A" class="${u === "A" ? "on" : ""}" aria-label="Training A">Training A</button>
+      <button type="button" data-wunit="${se.k}|B" class="${u === "B" ? "on" : ""}" aria-label="Training B">Training B</button>
+    </div><div class="wlead">Offene Einheit. A und B wechseln sich ab. Hier stellst du um, wenn der Plan nicht passt.</div>`;
+  }
+  if (isDone(se.w, se.s)) {
+    h += `<label class="biglabel" for="when-${se.k}">Datum ändern</label>
+      <input class="when" type="date" id="when-${se.k}" data-when="${se.k}" value="${ymdStr(when)}" min="${ymdStr(wDate(se.w, 0))}" max="${ymdStr(wDate(se.w, 6))}" aria-label="Datum ändern">`;
+  }
+  const parkedHere = ((S.archive && S.archive.openSets) || []).some(p => p.k === se.k);
+  if (parkedHere) h += `<div class="keepnote">Sätze von einem anderen Tag bleiben gespeichert. Diese Einheit zeigt sie nicht mehr.</div>`;
   if (se.note) h += `<div class="note">${esc(se.note)}</div>`;
   if (u === "H") h += `<div class="sm mu" style="margin-top:6px">3 Runden, 45 bis 60 Sekunden Pause. Freiwillig, ersetzt keine Programmeinheit.</div>`;
   if (se.w === 12 && u !== "H") h += `<div class="note">Deload: nur 2 Sätze, etwas leichter, RIR 3.</div>`;
@@ -897,7 +1163,7 @@ function vWeekDetail(w) {
   let h = `<div class="card" style="background:var(--p2);margin:6px 0 10px"><div class="sm mu">Tippen zum Abhaken (ohne Satzdaten möglich)</div>`;
   weekSess(w).forEach(x => {
     const when = shownDate(x);
-    const sub = x.note || (isDone(x.w, x.s) && !same(when, x.date) ? "Plan war " + fmtL(x.date) : (x.shifted ? "verschoben" : "laut Plan"));
+    const sub = x.note || (isDone(x.w, x.s) && !same(when, x.planDate) ? "Plan war " + fmtL(x.planDate) : (x.shifted ? "verschoben" : "laut Plan"));
     h += tickRow("done:" + x.k, fmtL(when) + " · " + unitName(x.unit), sub, isDone(x.w, x.s));
   });
   h += tickRow(w + ":sw", "Schwimmen", "Do", act(w, "sw")) + tickRow(w + ":jo", "Joggen", "locker", act(w, "jo")) + tickRow(w + ":hw", "Hotel Workout", "freiwillig, ersetzt keine Programmeinheit", act(w, "hw"));
@@ -983,8 +1249,8 @@ function vMehr() {
 function historyCard() {
   const a = S.archive;
   if (!a) return "";
-  const sessA = a.sessions || [], meas = a.meas || {}, mk = Object.keys(meas);
-  if (!sessA.length && !mk.length) return "";
+  const sessA = a.sessions || [], meas = a.meas || {}, mk = Object.keys(meas), parked = a.openSets || [];
+  if (!sessA.length && !mk.length && !parked.length) return "";
   let h = `<div class="card"><h2>Frühere Einträge</h2><div class="sm mu">Bleiben gespeichert. Einträge vor dem 20.11.2026 zählen nicht als Programmtage.</div>`;
   sessA.forEach(s => {
     const info = doneValue(s.done);
@@ -999,6 +1265,16 @@ function historyCard() {
     if (bits.length) h += `<div class="xs mu">${esc(bits.join(" · "))}</div>`;
   });
   if (mk.length) h += `<div class="xs mu" style="margin-top:8px">${mk.length} Messwerte aus dem vorherigen Kalender bleiben hier und wandern nicht in die neuen Checkwochen.</div>`;
+  if (parked.length) {
+    h += `<div class="sm" style="margin-top:10px"><b>Sätze von einem anderen Tag</b></div>`;
+    h += `<div class="xs mu">Bleiben gespeichert. Sie lagen auf einer offenen Einheit, der Tag passte aber nicht.</div>`;
+    parked.forEach(p => {
+      const sets = (p.sets || []).filter(x => x && x.done);
+      if (!sets.length) return;
+      const name = EXD[p.id] ? EXD[p.id].name : p.id;
+      h += `<div class="xs mu" style="margin-top:4px">${esc(name)}: ${esc(sets.map(x => (x.kg ? f1(x.kg, x.kg % 1 ? 1 : 0) + " kg × " : "") + x.r).join(", "))}</div>`;
+    });
+  }
   return h + `</div>`;
 }
 function guide(id) {
@@ -1019,7 +1295,7 @@ function guide(id) {
 function setLog(k, id, j, field, val) { S.logs[k] = S.logs[k] || {}; const a = S.logs[k][id] = S.logs[k][id] || []; a[j] = a[j] || {}; a[j][field] = val; }
 document.addEventListener("click", ev => {
   if (ev.target.closest("a[href]")) return;
-  const t = ev.target.closest("[data-tab],[data-open],[data-wk],[data-guide],[data-zoom],[data-set],[data-add],[data-finish],[data-act],[data-coreex],[data-coreshow],[data-wkopen],[data-gow],[data-pw],[data-we],[data-shift],[data-unshift],[data-export],[data-reset],[data-close],#tstop,#tplus,#tstart,#tskip,#tfull,#tclose,#zclose,#zin,#zout,#zboth,#zstart,#zend,#modal");
+  const t = ev.target.closest("[data-tab],[data-open],[data-wk],[data-guide],[data-zoom],[data-set],[data-add],[data-finish],[data-act],[data-coreex],[data-coreshow],[data-wkopen],[data-gow],[data-pw],[data-we],[data-shift],[data-unshift],[data-export],[data-reset],[data-close],[data-wunit],#tstop,#tplus,#tstart,#tskip,#tfull,#tclose,#zclose,#zin,#zout,#zboth,#zstart,#zend,#modal");
   if (!t) return;
   const d = t.dataset;
   if (t.id === "modal") { if (ev.target.id === "modal") $("#modal").classList.remove("on"); return; }
@@ -1037,8 +1313,8 @@ document.addEventListener("click", ev => {
   if (d.zoom) { openZoom(d.zoom); return; }
   if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.open) { openK = d.open; render(); $("#sess").scrollIntoView({ behavior: "smooth" }); return; }
-  if (d.wk) { openK = d.wk + ":0"; render(); return; }
-  if (d.gow) { openK = d.gow + ":0"; tab = "heute"; render(); return; }
+  if (d.wk) { weekPick = +d.wk; openK = weekPick + ":0"; render(); return; }
+  if (d.gow) { weekPick = +d.gow; openK = d.gow + ":0"; tab = "heute"; render(); return; }
   if (d.guide) { guide(d.guide); return; }
   if (d.set) {
     const [k, id, j, p] = d.set.split("|"), jj = +j; S.logs[k] = S.logs[k] || {}; const a = S.logs[k][id] = S.logs[k][id] || []; a[jj] = a[jj] || {};
@@ -1049,16 +1325,18 @@ document.addEventListener("click", ev => {
     if (a[jj].done) { a[jj].done = false; save(); render(); return; }
     if (isNaN(r) || r <= 0) { toast("Bitte Wiederholungen eintragen"); ri.focus(); return; }
     const before = records().prs.length;
-    a[jj] = { kg: isNaN(kg) ? null : kg, r, done: true, t: Date.now() };
+    const now = Date.now();
+    a[jj] = { kg: isNaN(kg) ? null : kg, r, done: true, t: now, day: ymdStr(localDay(now)) };
     save(); const after = records().prs.length;
     if (after > before) { confetti(true); toast("🏆 Neue Bestleistung! +" + XP.pr + " XP"); } else toast(CHEERS[Math.floor(Math.random() * CHEERS.length)] + " +" + XP.set + " XP");
     startTimer(+p, timerInfo(k, id, jj)); celebrateCheck(); render(); return;
   }
   if (d.add) { const [k, id] = d.add.split("|"); S.logs[k] = S.logs[k] || {}; const a = S.logs[k][id] = S.logs[k][id] || []; const se = sess(...k.split(":").map(Number)); const idx = UNITS[se.unit].findIndex(u => u.id === id); const n = Math.max(a.length, setsFor(se.w, se.s, idx, se.unit)); a[n] = {}; save(); render(); return; }
+  if (d.wunit) { const parts = d.wunit.split("|"); setUnitLetter(parts[0], parts[1]); save(); render(); toast(parts[1] === "B" ? "Training B" : "Training A"); return; }
   if (d.finish) { const [w, s] = d.finish.split(":").map(Number), se = sess(w, s);
     if (!se) return;
     if (S.done[d.finish]) { delete S.done[d.finish]; if (se.unit === "H") S.act[w + ":hw"] = false; save(); render(); return; }
-    S.done[d.finish] = stampDone(); if (se.unit === "H") S.act[w + ":hw"] = true; save(); confetti(false); toast(se.unit === "H" ? "Hotel Held! +" + XP.hotel + " XP" : "Einheit geschafft! +" + XP.session + " XP"); celebrateCheck(); render(); return; }
+    S.done[d.finish] = finishStamp(d.finish, se); if (se.unit === "H") S.act[w + ":hw"] = true; save(); confetti(false); toast(se.unit === "H" ? "Hotel Held! +" + XP.hotel + " XP" : "Einheit geschafft! +" + XP.session + " XP"); celebrateCheck(); render(); return; }
   if (d.coreex || d.coreshow) {
     const sl = todaySlot(), key = sl.w + ":" + sl.d;
     if (d.coreshow) coreFocus = d.coreshow;
@@ -1073,7 +1351,7 @@ document.addEventListener("click", ev => {
     return;
   }
   if (d.act) { const key = d.act;
-    if (key.startsWith("done:")) { const k = key.slice(5), [w, s] = k.split(":").map(Number); if (S.done[k]) delete S.done[k]; else S.done[k] = stampDone(); if (sess(w, s) && sess(w, s).unit === "H") S.act[w + ":hw"] = !!S.done[k]; }
+    if (key.startsWith("done:")) { const k = key.slice(5), [w, s] = k.split(":").map(Number); if (S.done[k]) delete S.done[k]; else S.done[k] = finishStamp(k, sess(w, s)); if (sess(w, s) && sess(w, s).unit === "H") S.act[w + ":hw"] = !!S.done[k]; }
     else S.act[key] = !S.act[key];
     save();
     const coreDay = /^\d+:co\d$/.test(key);
@@ -1093,10 +1371,21 @@ document.addEventListener("click", ev => {
 });
 document.addEventListener("change", ev => {
   const t = ev.target, d = t.dataset;
+  if (d.wday !== undefined) { applyPlace(d.wday, +t.value); save(); render(); toast("Tag gespeichert"); return; }
+  if (d.when) {
+    const bits = t.value.split("-").map(Number);
+    const y = bits[0], m = bits[1], day = bits[2];
+    if (!y || !m || !day) { toast("Bitte ein Datum wählen"); render(); return; }
+    const w = +d.when.split(":")[0];
+    const date = new Date(y, m - 1, day), start = wDate(w, 0), end = wDate(w, 6);
+    if (date < start || date > end) { toast("Bitte einen Tag in dieser Woche wählen"); render(); return; }
+    applyPlace(d.when, Math.round((date - start) / 864e5));
+    save(); render(); toast("Datum gespeichert"); return;
+  }
   if (d.in) { const [k, id, j, f] = d.in.split("|"); const v = f === "kg" ? num(t.value) : parseInt(t.value, 10); setLog(k, id, +j, f, isNaN(v) ? null : v); save(); return; }
   if (d.meas) { const v = t.value.trim().replace(".", ","); if (v === "") delete S.meas[d.meas]; else if (isNaN(num(v))) { toast("Bitte eine Zahl eingeben"); return; } else S.meas[d.meas] = v; save(); celebrateCheck(); render(); toast("Gespeichert"); return; }
   if (d.sx !== undefined) { strengthEx = t.value; render(); return; }
-  if (d.import !== undefined && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p || p.v !== 1 || !p.logs) throw 0; if (confirm("Import ersetzt die aktuellen Daten auf diesem Gerät. Fortfahren?")) { S = Object.assign(blank(), p); S.set = Object.assign({ we: "sa", shift: {} }, p.set || {}); if (!p.cal) delete S.cal; migrate(); ensureShape(); save(); render(); toast("Import erfolgreich"); } } catch (e) { toast("Datei ist kein Franz Fitness Export"); } }; r.readAsText(t.files[0]); t.value = ""; }
+  if (d.import !== undefined && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p || p.v !== 1 || !p.logs) throw 0; if (confirm("Import ersetzt die aktuellen Daten auf diesem Gerät. Fortfahren?")) { S = Object.assign(blank(), p); S.set = Object.assign({ we: "sa", shift: {} }, p.set || {}); if (!p.cal) delete S.cal; migrate(); repairSessions(); save(); render(); toast("Import erfolgreich"); } } catch (e) { toast("Datei ist kein Franz Fitness Export"); } }; r.readAsText(t.files[0]); t.value = ""; }
 });
 function exportData() {
   const name = "franz-fitness-" + ymdStr(new Date()) + ".json", blob = new Blob([JSON.stringify(Object.assign({ exportiert: new Date().toISOString(), app: "Franz Fitness v4" }, S), null, 1)], { type: "application/json" });
@@ -1107,7 +1396,7 @@ function dl(blob, name) { const a = document.createElement("a"); a.href = URL.cr
 
 /* ---------- Start ---------- */
 EXDATA.forEach(e => { if (FALLBACK.includes(e.id)) e.fb = true; });
-load(); migrate(); if (!S.lvl) S.lvl = xpInfo().lvl;
+load(); migrate(); repairSessions(); if (!S.lvl) S.lvl = xpInfo().lvl;
 render();
 if (/^https?:/.test(location.protocol)) {
   const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.json"; document.head.appendChild(l);

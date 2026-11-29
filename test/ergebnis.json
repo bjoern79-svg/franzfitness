@@ -233,5 +233,90 @@
   "Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist",
   true,
   "{\"utc\": \"2026-11-23\", \"localDate\": 24, \"localWd\": 2, \"stampD\": 24, \"stampM\": 11, \"stampY\": 2026, \"earlyDate\": 24, \"earlyWd\": 2, \"storedDate\": 24, \"storedWd\": 2, \"rawDay\": 24, \"rawLog\": 20}"
+ ],
+ [
+  "Service Worker Cache ist franz-fitness-v9",
+  true,
+  ""
+ ],
+ [
+  "Wochenansicht zeigt alle 7 Tage",
+  true,
+  "2026-11-23 2026-11-24 2026-11-25 2026-11-26 2026-11-27 2026-11-28 2026-11-29"
+ ],
+ [
+  "Vorgabe ist der Plan, Montag A und Dienstag Ruhetag",
+  true,
+  "Montag 23.11.\nEinheit A\nTraining A\nTraining B\nTag\nMontag 23.11.\nDienstag 24.11.\n"
+ ],
+ [
+  "iPhone SE ohne seitliches Scrollen",
+  true,
+  "True"
+ ],
+ [
+  "Wochenansicht groß lesbar",
+  true,
+  "{'day': 20, 'btn': 18, 'sel': 18, 'h': 52}"
+ ],
+ [
+  "Abschluss nimmt den Tag des ersten Satzes, nicht die Uhr beim Tippen",
+  true,
+  "{'d': 27, 'm': 11, 'from': 'sets', 'kg': 10, 'key': True}"
+ ],
+ [
+  "Woche 2 steht chronologisch Di, Fr, So",
+  true,
+  "Di 24.11. B ✅ | Fr 27.11. A ✅ | So 29.11. B"
+ ],
+ [
+  "Freitag bleibt A mit den echten Sätzen, Sonntag wird B ohne fremde Haken",
+  true,
+  "{'buttons': ['Di 24.11. B ✅', 'Fr 27.11. A ✅', 'So 29.11. B'], 'sunHasBank': False, 'sunChecks': 0, 'sunUnit': 'B', 'fri': 27, 'heavy': 18, 'tue': 12, 'parkedKg': True, 'parkedN': 1, 'hero': 'So 29.11. · Woche 2 von 21 · Einstieg\\nHeute: Einheit B\\nFrüh vor der Arbeit, ca. 60 Minuten.\\nB\\n„Erst Technik, dann Tonnen.“'}"
+ ],
+ [
+  "Fremde Sätze bleiben gespeichert und werden nicht doppelt abgelegt",
+  true,
+  "1"
+ ],
+ [
+  "Sonntag ist heute Einheit B",
+  true,
+  "So 29.11. · Woche 2 von 21 · Einstieg\nHeute: Einheit B\nFrüh vor der Arbeit, ca. 60 Minuten.\nB\n„Erst Technik, dann Tonnen"
+ ],
+ [
+  "Erledigte Einheit lässt sich auf Donnerstag legen, Sätze bleiben",
+  true,
+  "{'place': 3, 'from': 'user', 'd': 26, 'kg': 18, 'buttons': ['Di 24.11. B ✅', 'Do 26.11. A ✅', 'So 29.11. B']}"
+ ],
+ [
+  "Eigenes Datum bleibt nach Neuladen, auch wenn die Sätze früher sind",
+  true,
+  ""
+ ],
+ [
+  "Datum ändern setzt Freitag und lässt die Sätze stehen",
+  true,
+  "{'d': 27, 'from': 'user', 'place': 4, 'on': True, 'kg': 18}"
+ ],
+ [
+  "Offene Einheit lässt sich auf A stellen, ohne die alten Haken zu zeigen",
+  true,
+  "{'unit': 'A', 'bank': True, 'checks': 0, 'stored': 'A'}"
+ ],
+ [
+  "Offene Einheit wieder auf Training B",
+  true,
+  "{'unit': 'B', 'bank': False, 'b': True}"
+ ],
+ [
+  "Buchstabe einer erledigten Einheit ändert sich, die Sätze bleiben im Speicher",
+  true,
+  ""
+ ],
+ [
+  "Keine Fehler in Wochenansicht",
+  true,
+  ""
  ]
 ]
