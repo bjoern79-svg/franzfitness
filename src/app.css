@@ -144,6 +144,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px
 .days button{padding:7px 0;border-radius:9px;background:#232d3b;font-size:12px;font-weight:700;color:var(--mu)}
 .days button.on{background:var(--te);color:#0b1a12}
 .wview h2{font-size:22px}
+.whead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;width:100%;min-height:56px;padding:10px 2px;text-align:left;font-size:18px;font-weight:800;line-height:1.25;color:var(--tx)}
+.whead-title{font-size:18px}
+.whead-sum{font-size:16px;font-weight:700;color:var(--te)}
 .wlead{font-size:16px;line-height:1.35;color:var(--mu);margin-top:4px}
 .wday{padding:12px 0;border-top:1px solid #232d3b}
 .wday-h b{font-size:20px;line-height:1.2}

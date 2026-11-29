@@ -235,7 +235,22 @@
   "{\"utc\": \"2026-11-23\", \"localDate\": 24, \"localWd\": 2, \"stampD\": 24, \"stampM\": 11, \"stampY\": 2026, \"earlyDate\": 24, \"earlyWd\": 2, \"storedDate\": 24, \"storedWd\": 2, \"rawDay\": 24, \"rawLog\": 20}"
  ],
  [
-  "Service Worker Cache ist franz-fitness-v9",
+  "Service Worker Cache ist franz-fitness-v10",
+  true,
+  ""
+ ],
+ [
+  "Wochenansicht ist zu und zeigt die Kurzübersicht",
+  true,
+  "Wochenansicht Woche 2 ▸ Mo A · Mi B · Sa A"
+ ],
+ [
+  "Kopfzeile ist ein großer Tippbereich",
+  true,
+  "66.5"
+ ],
+ [
+  "Aufklappen merkt sich den Zustand und lässt die Trainingsdaten stehen",
   true,
   ""
  ],
@@ -313,6 +328,16 @@
   "Buchstabe einer erledigten Einheit ändert sich, die Sätze bleiben im Speicher",
   true,
   ""
+ ],
+ [
+  "Zuklappen bleibt nach dem Neuladen zu, die Sätze auch",
+  true,
+  "{'flag': '0', 'expanded': 'false', 'rows': 0, 'title': 'Wochenansicht Woche 2 ▸\\nDi B ✓ · Fr B ✓ · So B', 'kg': 18, 'd': 27}"
+ ],
+ [
+  "Aufklappen bleibt nach dem Neuladen offen",
+  true,
+  "{'flag': '1', 'rows': 7, 'kg': 12}"
  ],
  [
   "Keine Fehler in Wochenansicht",

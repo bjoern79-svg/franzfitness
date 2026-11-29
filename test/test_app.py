@@ -230,7 +230,7 @@ with sync_playwright() as p:
     ok("Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist", ber["storedDate"] == 24 and ber["storedWd"] == 2 and ber["rawDay"] == 24 and ber["rawLog"] == 20, json.dumps(ber))
     b.close()
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-ok("Service Worker Cache ist franz-fitness-v9", 'const C="franz-fitness-v9"' in sw)
+ok("Service Worker Cache ist franz-fitness-v10", 'const C="franz-fitness-v10"' in sw)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -242,6 +242,24 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: e3.append("pageerror: " + str(e)))
     pg.goto(URL + "?heute=2026-11-29")
     pg.wait_for_timeout(500)
+    shut = pg.evaluate("""() => {
+      const head = document.querySelector("[data-wtoggle]");
+      const r = head.getBoundingClientRect();
+      const before = localStorage.getItem("franz-fitness-app-v1");
+      return {
+        title: head.innerText.replace(/\\s+/g, " ").trim(),
+        expanded: head.getAttribute("aria-expanded"),
+        rows: document.querySelectorAll("[data-wrow]").length,
+        h: r.height,
+        before
+      };
+    }""")
+    ok("Wochenansicht ist zu und zeigt die Kurzübersicht", shut["expanded"] == "false" and shut["rows"] == 0 and "Wochenansicht Woche 2 ▸" in shut["title"] and "Mo A · Mi B · Sa A" in shut["title"], shut["title"])
+    ok("Kopfzeile ist ein großer Tippbereich", shut["h"] >= 44, str(shut["h"]))
+    pg.click("[data-wtoggle]")
+    pg.wait_for_timeout(200)
+    sameSave = pg.evaluate("""(before) => localStorage.getItem("franz-fitness-app-v1") === before && localStorage.getItem("franz-fitness-week-open") === "1" """, shut["before"])
+    ok("Aufklappen merkt sich den Zustand und lässt die Trainingsdaten stehen", sameSave)
     plan = pg.evaluate("""() => ({
       rows: [...document.querySelectorAll("[data-wrow]")].map(e => e.getAttribute("data-wrow")),
       mon: (document.querySelector('[data-wrow="2026-11-23"]') || {}).innerText || "",
@@ -384,6 +402,33 @@ with sync_playwright() as p:
       return raw.logs["2:0"].kh_bank[3].kg === 18 && raw.set.unit["2:0"] === "B" && raw.done["2:0"].unit === "B";
     }""")
     ok("Buchstabe einer erledigten Einheit ändert sich, die Sätze bleiben im Speicher", kept)
+    pg.click("[data-wtoggle]")
+    pg.wait_for_timeout(200)
+    pg.reload()
+    pg.wait_for_timeout(400)
+    closed = pg.evaluate("""() => {
+      const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
+      const head = document.querySelector("[data-wtoggle]");
+      return {
+        flag: localStorage.getItem("franz-fitness-week-open"),
+        expanded: head.getAttribute("aria-expanded"),
+        rows: document.querySelectorAll("[data-wrow]").length,
+        title: head.innerText,
+        kg: raw.logs["2:0"].kh_bank[3].kg,
+        d: raw.done["2:0"].d
+      };
+    }""")
+    ok("Zuklappen bleibt nach dem Neuladen zu, die Sätze auch", closed["flag"] == "0" and closed["expanded"] == "false" and closed["rows"] == 0 and "▸" in closed["title"] and "Di B ✓" in closed["title"] and closed["kg"] == 18 and closed["d"] == 27, str(closed))
+    pg.click("[data-wtoggle]")
+    pg.wait_for_timeout(200)
+    pg.reload()
+    pg.wait_for_timeout(300)
+    opened = pg.evaluate("""() => ({
+      flag: localStorage.getItem("franz-fitness-week-open"),
+      rows: document.querySelectorAll("[data-wrow]").length,
+      kg: JSON.parse(localStorage.getItem("franz-fitness-app-v1")).logs["2:1"].hammer[0].kg
+    })""")
+    ok("Aufklappen bleibt nach dem Neuladen offen", opened["flag"] == "1" and opened["rows"] == 7 and opened["kg"] == 12, str(opened))
     ok("Keine Fehler in Wochenansicht", not e3, "; ".join(e3))
     ctx.close()
     b.close()
