@@ -19,8 +19,14 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
     pg.goto(URL + "?heute=2026-11-20")
     pg.wait_for_timeout(600)
-    txt = pg.inner_text("#app")
+    start = pg.inner_text("#app")
     ok("Laden ohne Konsolenfehler", not errs, "; ".join(errs))
+    ok("Start Screen ist Tagesfitness", "Tagesakku" in start and "HRV und Balance" in start and pg.locator('.nav button.on').get_attribute("data-tab") == "tagesfitness", start[:180])
+    ok("Tagesfitness startet mit 28.12.2026", "28.12." in start and "Stand 28.12.2026, 10:35 Uhr MEZ" in start, start[:220])
+    ok("Tagesfitness ohne persönlichen Namen", "Bjoern" not in start and "Bjoern" not in pg.inner_text("body"))
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(250)
+    txt = pg.inner_text("#app")
     ok("Tag 1 zeigt Start 20.11.2026", "Tag 1 / Start 20.11.2026" in txt)
     ok("Tag 1 ist Einheit A", "Heute: Einheit A" in txt)
     ok("Woche 1 hat 7 Übungen A", pg.locator(".ex").count() == 7, str(pg.locator(".ex").count()))
@@ -56,6 +62,8 @@ with sync_playwright() as p:
     ok("Core Woche 1: Bonus ab 2 Tagen, Extra am dritten", bonus["goal"] == 2 and bonus["zwei"] == 95 and bonus["drei"] == 135, str(bonus))
     pg.reload()
     pg.wait_for_timeout(500)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     ok("Neuladen behält Gewicht", pg.input_value('[data-in="1:0|kh_bank|0|kg"]') == "20")
     pg.click('[data-guide="kh_bank"]')
     pg.wait_for_timeout(200)
@@ -101,12 +109,18 @@ with sync_playwright() as p:
     pg.click('[data-tab="heute"]')
     pg.goto(URL + "?heute=2026-11-19")
     pg.wait_for_timeout(300)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     pre = pg.inner_text("#app")
     ok("19.11. zeigt Countdown auf Tag 1", "Tag 1 / Start 20.11.2026" in pre and "Noch 1 Tag bis zum Start" in pre and "Heute: Einheit A" not in pre)
     pg.goto(URL + "?heute=2027-02-01")
     pg.wait_for_timeout(300)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     ok("1.2.2027 zeigt Deload", "Deload" in pg.inner_text("#app") and "Woche 12 von 21" in pg.inner_text("#app"))
     pg.goto(URL + "?heute=2026-11-20")
+    pg.wait_for_timeout(200)
+    pg.click('[data-tab="heute"]')
     pg.wait_for_timeout(200)
     def ms(y, m, d):
         return int(datetime(y, m, d, 8).timestamp() * 1000)
@@ -117,6 +131,8 @@ with sync_playwright() as p:
     pg.evaluate("s => localStorage.setItem('franz-fitness-app-v1', JSON.stringify(s))", old)
     pg.reload()
     pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     mig = pg.evaluate("""() => {
       const s = FF.S();
       return {cal:s.cal, done:Object.keys(s.done), hasOld:!!(s.logs['1:0']&&s.logs['1:0'].brustpresse),
@@ -134,6 +150,8 @@ with sync_playwright() as p:
     # Einheit B am Sonntag der Woche 1
     pg.goto(URL + "?heute=2026-11-22")
     pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     bt = pg.inner_text("#app")
     ok("Sonntag 22.11. ist Einheit B", "Heute: Einheit B" in bt and "Seitheben Kurzhanteln" in bt and "Trizepsstrecker" in bt)
     ok("Keine Fehler im gesamten Test", not errs, "; ".join(errs))
@@ -230,7 +248,7 @@ with sync_playwright() as p:
     ok("Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist", ber["storedDate"] == 24 and ber["storedWd"] == 2 and ber["rawDay"] == 24 and ber["rawLog"] == 20, json.dumps(ber))
     b.close()
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-ok("Service Worker Cache ist franz-fitness-v10", 'const C="franz-fitness-v10"' in sw)
+ok("Service Worker Cache ist franz-fitness-v11", 'const C="franz-fitness-v11"' in sw)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -242,6 +260,8 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: e3.append("pageerror: " + str(e)))
     pg.goto(URL + "?heute=2026-11-29")
     pg.wait_for_timeout(500)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     shut = pg.evaluate("""() => {
       const head = document.querySelector("[data-wtoggle]");
       const r = head.getBoundingClientRect();
@@ -286,6 +306,8 @@ with sync_playwright() as p:
     }""")
     pg.goto(URL + "?heute=2026-11-27")
     pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     pg.click('[data-finish="2:2"]')
     pg.wait_for_timeout(400)
     done = pg.evaluate("""() => {
@@ -295,6 +317,8 @@ with sync_playwright() as p:
     ok("Abschluss nimmt den Tag des ersten Satzes, nicht die Uhr beim Tippen", done["d"] == 27 and done["m"] == 11 and done["from"] == "sets" and done["kg"] == 10, str(done))
     pg.goto(URL + "?heute=2026-11-29")
     pg.wait_for_timeout(300)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     pg.evaluate("""() => {
       const fri = new Date(2026, 10, 27, 18, 0).getTime();
       const sat = new Date(2026, 10, 28, 0, 20).getTime();
@@ -328,6 +352,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     pg.reload()
     pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     state = pg.evaluate("""() => {
       const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
       const buttons = [...document.querySelectorAll(".grid3 [data-open]")].map(b => b.innerText.replace(/\\s+/g, " ").trim());
@@ -359,6 +385,8 @@ with sync_playwright() as p:
     ok("Erledigte Einheit lässt sich auf Donnerstag legen, Sätze bleiben", moved["place"] == 3 and moved["from"] == "user" and moved["d"] == 26 and moved["kg"] == 18 and any(t.startswith("Do 26.11.") for t in moved["buttons"]), str(moved))
     pg.reload()
     pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     stuck = pg.evaluate("""() => {
       const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
       return raw.done["2:0"].d === 26 && raw.done["2:0"].from === "user" && raw.logs["2:0"].kh_bank[0].kg === 10;
@@ -406,6 +434,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(200)
     pg.reload()
     pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     closed = pg.evaluate("""() => {
       const raw = JSON.parse(localStorage.getItem("franz-fitness-app-v1"));
       const head = document.querySelector("[data-wtoggle]");
@@ -423,6 +453,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(200)
     pg.reload()
     pg.wait_for_timeout(300)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
     opened = pg.evaluate("""() => ({
       flag: localStorage.getItem("franz-fitness-week-open"),
       rows: document.querySelectorAll("[data-wrow]").length,
@@ -430,6 +462,75 @@ with sync_playwright() as p:
     })""")
     ok("Aufklappen bleibt nach dem Neuladen offen", opened["flag"] == "1" and opened["rows"] == 7 and opened["kg"] == 12, str(opened))
     ok("Keine Fehler in Wochenansicht", not e3, "; ".join(e3))
+    ctx.close()
+    b.close()
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    dev = dict(p.devices["iPhone 13"])
+    ctx = b.new_context(**dev, timezone_id="Europe/Berlin", locale="de-DE")
+    pg = ctx.new_page()
+    e4 = []
+    pg.on("console", lambda m: e4.append(m.type + ": " + m.text) if m.type == "error" else None)
+    pg.on("pageerror", lambda e: e4.append("pageerror: " + str(e)))
+    pg.goto(URL)
+    pg.wait_for_timeout(500)
+    scores = pg.evaluate("""() => ({
+      d28: FF.tfScore('2026-12-28'),
+      d27: FF.tfScore('2026-12-27'),
+      d26: FF.tfScore('2026-12-26'),
+      d24: FF.tfScore('2026-12-24'),
+      d13: FF.tfScore('2026-12-13'),
+      latest: FF.tfDay()
+    })""")
+    ok("Score 28.12 liegt bei 74 bis 75 und Normal", scores["d28"]["rounded"] in (74, 75) and scores["d28"]["status"] == "Normal", json.dumps({"r": scores["d28"]["rounded"], "s": scores["d28"]["status"], "score": scores["d28"]["score"]}))
+    ok("Score 27.12 liegt bei 81 bis 82 und Gut erholt", scores["d27"]["rounded"] in (81, 82) and scores["d27"]["status"] == "Gut erholt", json.dumps({"r": scores["d27"]["rounded"], "s": scores["d27"]["status"]}))
+    ok("Score 26.12 ist 98 und Gut erholt", scores["d26"]["rounded"] == 98 and scores["d26"]["status"] == "Gut erholt", json.dumps({"r": scores["d26"]["rounded"], "s": scores["d26"]["status"]}))
+    ok("24.12 hat Schlaf ohne Phasen", scores["d24"]["day"]["sleep"]["asleepMin"] == 172 and "unspecified" in scores["d24"]["day"]["sleep"]["stages"], json.dumps(scores["d24"]["day"]["sleep"]))
+    ok("13.12 ohne Ruhepuls bleibt ohne erfundenen Score", scores["d13"]["ready"] is False and scores["d13"]["day"].get("restingBpm") is None, json.dumps(scores["d13"]["missing"]))
+    view28 = pg.inner_text("#app")
+    ok("28.12 zeigt echte Werte", "40 ms" in view28 and "Ruhepuls 59 bpm" in view28 and "8h 5m" in view28 and "Kern 387" in view28 and "48 Min." in view28 and "3.568 Schritte" in view28, view28[:400])
+    ok("28.12 Status Normal", "Status Normal" in view28 and "74%" in view28 or "75%" in view28, view28[view28.find("Status"):view28.find("Status")+40] if "Status" in view28 else view28[:120])
+    fonts = pg.evaluate("""() => ({
+      title: parseFloat(getComputedStyle(document.querySelector('.tfhero-title')).fontSize),
+      big: parseFloat(getComputedStyle(document.querySelector('.tfbig')).fontSize),
+      overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+      nav: parseFloat(getComputedStyle(document.querySelector('.nav button')).fontSize)
+    })""")
+    ok("Tagesfitness mobil lesbar und ohne Seitenscroll", fonts["title"] >= 20 and fonts["big"] >= 28 and fonts["overflow"], str(fonts))
+    visible = pg.evaluate("""() => {
+      const on = document.querySelector('.tfday.on');
+      const r = on.getBoundingClientRect();
+      return {text: on.innerText.replace(/\\s+/g,' ').trim(), left: r.left, right: r.right, vw: innerWidth};
+    }""")
+    ok("Aktueller Tag ist in der Tagesauswahl sichtbar", "28.12." in visible["text"] and visible["left"] >= 0 and visible["right"] <= visible["vw"] + 1, str(visible))
+    pg.click('[data-tfday="2026-12-27"]')
+    pg.wait_for_timeout(200)
+    view27 = pg.inner_text("#app")
+    ok("27.12 zeigt Gut erholt", "27.12." in view27 and "Gut erholt" in view27 and "41 ms" in view27, view27[:240])
+    pg.click('[data-tfday="2026-12-26"]')
+    pg.wait_for_timeout(200)
+    view26 = pg.inner_text("#app")
+    ok("26.12 zeigt Score 98", "26.12." in view26 and "98%" in view26 and "67 ms" in view26, view26[:240])
+    pg.click('[data-tfday="2026-12-24"]')
+    pg.wait_for_timeout(200)
+    view24 = pg.inner_text("#app")
+    ok("24.12 zeigt Schlaf ohne Phasenaufteilung", "Ohne Phasenaufteilung erfasst" in view24 and "2h 52m" in view24, view24[:280])
+    dash = pg.evaluate("""() => {
+      const t = document.querySelector('.tf').innerText;
+      return {dash: t.includes('—') || t.includes('–') || t.includes(' - '), name: t.includes('Bjoern')};
+    }""")
+    ok("Tagesfitness Texte ohne Gedankenstrich und ohne Namen", not dash["dash"] and not dash["name"], str(dash))
+    pg.click("[data-tfhist]")
+    pg.wait_for_timeout(150)
+    pg.click("[data-tfformel]")
+    pg.wait_for_timeout(150)
+    opened = pg.inner_text("#app")
+    ok("Historie und Formel lassen sich aufklappen", "Score der letzten Tage" in opened and "28 Tage Formel" in opened and "0,40 mal P HRV" in opened, opened[-300:])
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(200)
+    ok("Trainingstab bleibt erreichbar", "Franz Fitness" in pg.inner_text("#app") and pg.locator('.nav button.on').get_attribute("data-tab") == "heute")
+    ok("Keine Fehler in Tagesfitness", not e4, "; ".join(e4))
     ctx.close()
     b.close()
 

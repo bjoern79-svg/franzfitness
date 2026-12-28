@@ -1,0 +1,1589 @@
+{
+  "stand": "2026-12-28T10:35:24+01:00",
+  "standLabel": "28.12.2026, 10:35 Uhr MEZ",
+  "timeZone": "Europe/Berlin",
+  "latestHeartRate": {
+    "bpm": 135,
+    "at": "2026-12-28T10:35:24+01:00"
+  },
+  "from": "2026-11-05",
+  "to": "2026-12-28",
+  "days": [
+    {
+      "date": "2026-11-05",
+      "restingBpm": 60,
+      "hrvMs": 41,
+      "steps": 2694,
+      "activeKcal": 668,
+      "exerciseMin": 9,
+      "respiratory": 16.3,
+      "sleep": {
+        "asleepMin": 321,
+        "start": "2026-11-05T00:39:14+01:00",
+        "end": "2026-11-05T06:18:56+01:00",
+        "stages": {
+          "core": 181,
+          "deep": 49,
+          "rem": 91,
+          "awake": 19
+        }
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "restingBpm": 59,
+      "hrvMs": 49,
+      "steps": 3143,
+      "activeKcal": 630,
+      "exerciseMin": 6,
+      "respiratory": 16.3,
+      "sleep": {
+        "asleepMin": 401,
+        "start": "2026-11-05T23:43:14+01:00",
+        "end": "2026-11-06T06:35:28+01:00",
+        "stages": {
+          "core": 259,
+          "deep": 30,
+          "rem": 113,
+          "awake": 12
+        }
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "restingBpm": 65,
+      "hrvMs": 61,
+      "steps": 7552,
+      "activeKcal": 937,
+      "exerciseMin": 30,
+      "respiratory": 16.4,
+      "sleep": {
+        "asleepMin": 479,
+        "start": "2026-11-07T00:01:39+01:00",
+        "end": "2026-11-07T08:02:56+01:00",
+        "stages": {
+          "core": 300,
+          "deep": 53,
+          "rem": 127,
+          "awake": 2
+        }
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "restingBpm": 59,
+      "hrvMs": 38,
+      "steps": 7113,
+      "activeKcal": 812,
+      "exerciseMin": 31,
+      "respiratory": 17.1,
+      "sleep": {
+        "asleepMin": 392,
+        "start": "2026-11-07T22:30:14+01:00",
+        "end": "2026-11-08T07:56:33+01:00",
+        "stages": {
+          "core": 251,
+          "deep": 37,
+          "rem": 104,
+          "awake": 175
+        }
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "restingBpm": 61,
+      "hrvMs": 38,
+      "steps": 5659,
+      "activeKcal": 815,
+      "exerciseMin": 45,
+      "respiratory": 16.8,
+      "sleep": {
+        "asleepMin": 407,
+        "start": "2026-11-08T23:13:45+01:00",
+        "end": "2026-11-09T06:00:29+01:00",
+        "stages": {
+          "core": 244,
+          "deep": 39,
+          "rem": 124
+        }
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-09T07:31:43+01:00",
+          "end": "2026-11-09T08:02:34+01:00",
+          "durationMin": 31,
+          "activeKcal": 192
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "restingBpm": 65,
+      "hrvMs": 39,
+      "steps": 10829,
+      "activeKcal": 1206,
+      "exerciseMin": 95,
+      "respiratory": 16.5,
+      "sleep": {
+        "asleepMin": 350,
+        "start": "2026-11-10T00:13:32+01:00",
+        "end": "2026-11-10T06:09:44+01:00",
+        "stages": {
+          "core": 209,
+          "deep": 55,
+          "rem": 86,
+          "awake": 7
+        }
+      },
+      "workouts": [
+        {
+          "activity": "elliptical",
+          "start": "2026-11-10T20:26:53+01:00",
+          "end": "2026-11-10T20:40:02+01:00",
+          "durationMin": 13,
+          "activeKcal": 164
+        },
+        {
+          "activity": "running",
+          "start": "2026-11-10T19:27:10+01:00",
+          "end": "2026-11-10T19:36:04+01:00",
+          "durationMin": 9,
+          "activeKcal": 69
+        },
+        {
+          "activity": "walking",
+          "start": "2026-11-10T07:26:46+01:00",
+          "end": "2026-11-10T08:10:08+01:00",
+          "durationMin": 43,
+          "activeKcal": 267
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "restingBpm": 66,
+      "hrvMs": 31,
+      "steps": 6766,
+      "activeKcal": 843,
+      "exerciseMin": 40,
+      "respiratory": 16.2,
+      "sleep": {
+        "asleepMin": 354,
+        "start": "2026-11-11T00:20:04+01:00",
+        "end": "2026-11-11T06:27:47+01:00",
+        "stages": {
+          "core": 208,
+          "deep": 51,
+          "rem": 95,
+          "awake": 14
+        }
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-11T07:29:53+01:00",
+          "end": "2026-11-11T08:00:00+01:00",
+          "durationMin": 30,
+          "activeKcal": 220
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "restingBpm": 57,
+      "hrvMs": 42,
+      "steps": 8547,
+      "activeKcal": 930,
+      "exerciseMin": 57,
+      "respiratory": 16.3,
+      "sleep": {
+        "asleepMin": 509,
+        "start": "2026-11-11T21:01:13+01:00",
+        "end": "2026-11-12T05:55:31+01:00",
+        "stages": {
+          "core": 341,
+          "deep": 38,
+          "rem": 130,
+          "awake": 26
+        }
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-12T07:20:30+01:00",
+          "end": "2026-11-12T08:04:28+01:00",
+          "durationMin": 44,
+          "activeKcal": 287
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "restingBpm": 56,
+      "hrvMs": 45,
+      "steps": 7078,
+      "activeKcal": 748,
+      "exerciseMin": 52,
+      "respiratory": 15.7,
+      "sleep": {
+        "asleepMin": 300,
+        "start": "2026-11-13T00:43:35+01:00",
+        "end": "2026-11-13T06:01:16+01:00",
+        "stages": {
+          "core": 189,
+          "deep": 35,
+          "rem": 77,
+          "awake": 18
+        }
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-13T07:46:09+01:00",
+          "end": "2026-11-13T08:33:31+01:00",
+          "durationMin": 47,
+          "activeKcal": 305
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "restingBpm": 60,
+      "hrvMs": 42,
+      "steps": 7595,
+      "activeKcal": 901,
+      "exerciseMin": 40,
+      "respiratory": 16.4,
+      "sleep": {
+        "asleepMin": 386,
+        "start": "2026-11-14T01:10:57+01:00",
+        "end": "2026-11-14T07:59:12+01:00",
+        "stages": {
+          "core": 245,
+          "deep": 36,
+          "rem": 106,
+          "awake": 22
+        }
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "restingBpm": 63,
+      "hrvMs": 39,
+      "steps": 8742,
+      "activeKcal": 1316,
+      "exerciseMin": 104,
+      "respiratory": 18.1,
+      "sleep": {
+        "asleepMin": 288,
+        "start": "2026-11-15T02:45:27+01:00",
+        "end": "2026-11-15T07:40:06+01:00",
+        "stages": {
+          "core": 160,
+          "deep": 29,
+          "rem": 100,
+          "awake": 7
+        }
+      },
+      "heartRate": {
+        "avg": 82,
+        "min": 53,
+        "max": 150
+      },
+      "workouts": [
+        {
+          "activity": "cycling",
+          "start": "2026-11-15T10:09:00+01:00",
+          "end": "2026-11-15T10:21:08+01:00",
+          "durationMin": 12,
+          "activeKcal": 138
+        },
+        {
+          "activity": "strength training",
+          "start": "2026-11-15T09:18:09+01:00",
+          "end": "2026-11-15T10:07:52+01:00",
+          "durationMin": 50,
+          "activeKcal": 330
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-15T09:02:18+01:00",
+          "end": "2026-11-15T09:17:21+01:00",
+          "durationMin": 15,
+          "activeKcal": 162
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-15T09:00:37+01:00",
+          "end": "2026-11-15T09:01:48+01:00",
+          "durationMin": 1,
+          "activeKcal": 6
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "restingBpm": 62,
+      "hrvMs": 39,
+      "steps": 7890,
+      "activeKcal": 741,
+      "exerciseMin": 49,
+      "respiratory": 17.2,
+      "sleep": {
+        "asleepMin": 479,
+        "start": "2026-11-15T21:41:24+01:00",
+        "end": "2026-11-16T06:18:42+01:00",
+        "stages": {
+          "core": 292,
+          "deep": 54,
+          "rem": 133,
+          "awake": 38
+        }
+      },
+      "heartRate": {
+        "avg": 72,
+        "min": 52,
+        "max": 117
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-16T07:22:59+01:00",
+          "end": "2026-11-16T07:57:33+01:00",
+          "durationMin": 35,
+          "activeKcal": 210
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "restingBpm": 58,
+      "hrvMs": 33,
+      "steps": 5448,
+      "activeKcal": 804,
+      "exerciseMin": 21,
+      "respiratory": 17.6,
+      "sleep": {
+        "asleepMin": 286,
+        "start": "2026-11-17T00:37:46+01:00",
+        "end": "2026-11-17T05:35:26+01:00",
+        "stages": {
+          "core": 222,
+          "deep": 27,
+          "rem": 37,
+          "awake": 12
+        }
+      },
+      "heartRate": {
+        "avg": 70,
+        "min": 49,
+        "max": 140
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "restingBpm": 60,
+      "hrvMs": 44,
+      "steps": 3358,
+      "activeKcal": 472,
+      "exerciseMin": 15,
+      "respiratory": 16.5,
+      "sleep": {
+        "asleepMin": 414,
+        "start": "2026-11-17T23:49:18+01:00",
+        "end": "2026-11-18T06:59:03+01:00",
+        "stages": {
+          "core": 257,
+          "deep": 31,
+          "rem": 127,
+          "awake": 16
+        }
+      },
+      "heartRate": {
+        "avg": 68,
+        "min": 52,
+        "max": 131
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "restingBpm": 59,
+      "hrvMs": 44,
+      "steps": 2161,
+      "activeKcal": 541,
+      "exerciseMin": 5,
+      "respiratory": 16.1,
+      "sleep": {
+        "asleepMin": 394,
+        "start": "2026-11-19T00:23:15+01:00",
+        "end": "2026-11-19T07:23:29+01:00",
+        "stages": {
+          "core": 246,
+          "deep": 56,
+          "rem": 93,
+          "awake": 26
+        }
+      },
+      "heartRate": {
+        "avg": 64,
+        "min": 52,
+        "max": 116
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "restingBpm": 60,
+      "hrvMs": 53,
+      "steps": 10286,
+      "activeKcal": 1680,
+      "exerciseMin": 122,
+      "respiratory": 16.9,
+      "sleep": {
+        "asleepMin": 393,
+        "start": "2026-11-19T22:17:24+01:00",
+        "end": "2026-11-20T05:28:08+01:00",
+        "stages": {
+          "core": 248,
+          "deep": 47,
+          "rem": 99,
+          "awake": 38
+        }
+      },
+      "heartRate": {
+        "avg": 87,
+        "min": 53,
+        "max": 160
+      },
+      "workouts": [
+        {
+          "activity": "cycling",
+          "start": "2026-11-20T07:36:33+01:00",
+          "end": "2026-11-20T07:52:20+01:00",
+          "durationMin": 16,
+          "activeKcal": 204
+        },
+        {
+          "activity": "strength training",
+          "start": "2026-11-20T06:43:23+01:00",
+          "end": "2026-11-20T07:36:02+01:00",
+          "durationMin": 53,
+          "activeKcal": 421
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-20T06:26:00+01:00",
+          "end": "2026-11-20T06:43:13+01:00",
+          "durationMin": 17,
+          "activeKcal": 222
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "restingBpm": 56,
+      "hrvMs": 34,
+      "steps": 3965,
+      "activeKcal": 611,
+      "exerciseMin": 10,
+      "respiratory": 16,
+      "sleep": {
+        "asleepMin": 612,
+        "start": "2026-11-20T21:26:20+01:00",
+        "end": "2026-11-21T08:01:12+01:00",
+        "stages": {
+          "core": 413,
+          "deep": 44,
+          "rem": 156,
+          "awake": 23
+        }
+      },
+      "heartRate": {
+        "avg": 61,
+        "min": 47,
+        "max": 100
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "restingBpm": 58,
+      "hrvMs": 50,
+      "steps": 8036,
+      "activeKcal": 1454,
+      "exerciseMin": 126,
+      "respiratory": 16.6,
+      "sleep": {
+        "asleepMin": 446,
+        "start": "2026-11-21T22:33:55+01:00",
+        "end": "2026-11-22T06:20:11+01:00",
+        "stages": {
+          "core": 257,
+          "deep": 57,
+          "rem": 133,
+          "awake": 20
+        }
+      },
+      "heartRate": {
+        "avg": 82,
+        "min": 48,
+        "max": 149
+      },
+      "workouts": [
+        {
+          "activity": "cycling",
+          "start": "2026-11-22T14:58:44+01:00",
+          "end": "2026-11-22T15:11:17+01:00",
+          "durationMin": 13,
+          "activeKcal": 40
+        },
+        {
+          "activity": "core training",
+          "start": "2026-11-22T09:03:58+01:00",
+          "end": "2026-11-22T09:21:57+01:00",
+          "durationMin": 18,
+          "activeKcal": 135
+        },
+        {
+          "activity": "strength training",
+          "start": "2026-11-22T07:51:52+01:00",
+          "end": "2026-11-22T09:03:46+01:00",
+          "durationMin": 72,
+          "activeKcal": 484
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-22T07:32:38+01:00",
+          "end": "2026-11-22T07:51:48+01:00",
+          "durationMin": 19,
+          "activeKcal": 220
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "restingBpm": 53,
+      "hrvMs": 51,
+      "steps": 8475,
+      "activeKcal": 949,
+      "exerciseMin": 59,
+      "respiratory": 16,
+      "sleep": {
+        "asleepMin": 456,
+        "start": "2026-11-22T21:25:33+01:00",
+        "end": "2026-11-23T05:29:19+01:00",
+        "stages": {
+          "core": 342,
+          "deep": 30,
+          "rem": 84,
+          "awake": 28
+        }
+      },
+      "heartRate": {
+        "avg": 67,
+        "min": 46,
+        "max": 109
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-23T07:44:01+01:00",
+          "end": "2026-11-23T08:39:57+01:00",
+          "durationMin": 56,
+          "activeKcal": 329
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "restingBpm": 59,
+      "hrvMs": 50,
+      "steps": 6944,
+      "activeKcal": 1290,
+      "exerciseMin": 82,
+      "respiratory": 17,
+      "sleep": {
+        "asleepMin": 476,
+        "start": "2026-11-23T20:58:39+01:00",
+        "end": "2026-11-24T05:08:26+01:00",
+        "stages": {
+          "core": 313,
+          "deep": 38,
+          "rem": 125,
+          "awake": 14
+        }
+      },
+      "heartRate": {
+        "avg": 78,
+        "min": 46,
+        "max": 159
+      },
+      "workouts": [
+        {
+          "activity": "strength training",
+          "start": "2026-11-24T06:51:07+01:00",
+          "end": "2026-11-24T07:38:01+01:00",
+          "durationMin": 47,
+          "activeKcal": 413
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-24T06:14:02+01:00",
+          "end": "2026-11-24T06:28:38+01:00",
+          "durationMin": 15,
+          "activeKcal": 162
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "restingBpm": 54,
+      "hrvMs": 54,
+      "steps": 9710,
+      "activeKcal": 1039,
+      "exerciseMin": 62,
+      "respiratory": 16,
+      "sleep": {
+        "asleepMin": 499,
+        "start": "2026-11-24T21:21:06+01:00",
+        "end": "2026-11-25T05:59:54+01:00",
+        "stages": {
+          "core": 340,
+          "deep": 25,
+          "rem": 134,
+          "awake": 20
+        }
+      },
+      "heartRate": {
+        "avg": 71,
+        "min": 50,
+        "max": 127
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-11-25T12:30:23+01:00",
+          "end": "2026-11-25T13:05:06+01:00",
+          "durationMin": 35,
+          "activeKcal": 240
+        },
+        {
+          "activity": "walking",
+          "start": "2026-11-25T11:19:45+01:00",
+          "end": "2026-11-25T11:44:03+01:00",
+          "durationMin": 24,
+          "activeKcal": 214
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "restingBpm": 59,
+      "hrvMs": 59,
+      "steps": 6995,
+      "activeKcal": 1839,
+      "exerciseMin": 118,
+      "respiratory": 15.9,
+      "sleep": {
+        "asleepMin": 461,
+        "start": "2026-11-25T21:45:17+01:00",
+        "end": "2026-11-26T05:57:35+01:00",
+        "stages": {
+          "core": 309,
+          "deep": 40,
+          "rem": 113,
+          "awake": 31
+        }
+      },
+      "heartRate": {
+        "avg": 87,
+        "min": 43,
+        "max": 155
+      },
+      "workouts": [
+        {
+          "activity": "cycling",
+          "start": "2026-11-26T08:47:06+01:00",
+          "end": "2026-11-26T09:13:10+01:00",
+          "durationMin": 26,
+          "activeKcal": 111
+        },
+        {
+          "activity": "swimming",
+          "start": "2026-11-26T07:32:51+01:00",
+          "end": "2026-11-26T08:47:03+01:00",
+          "durationMin": 71,
+          "activeKcal": 833
+        },
+        {
+          "activity": "cycling",
+          "start": "2026-11-26T07:16:39+01:00",
+          "end": "2026-11-26T07:32:30+01:00",
+          "durationMin": 16,
+          "activeKcal": 75
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "restingBpm": 58,
+      "hrvMs": 43,
+      "steps": 9932,
+      "activeKcal": 1662,
+      "exerciseMin": 141,
+      "respiratory": 15.6,
+      "sleep": {
+        "asleepMin": 327,
+        "start": "2026-11-26T22:05:26+01:00",
+        "end": "2026-11-27T05:27:12+01:00",
+        "stages": {
+          "core": 239,
+          "deep": 37,
+          "rem": 52,
+          "awake": 115
+        }
+      },
+      "heartRate": {
+        "avg": 83,
+        "min": 47,
+        "max": 153
+      },
+      "workouts": [
+        {
+          "activity": "core training",
+          "start": "2026-11-27T07:54:30+01:00",
+          "end": "2026-11-27T08:27:07+01:00",
+          "durationMin": 33,
+          "activeKcal": 173
+        },
+        {
+          "activity": "strength training",
+          "start": "2026-11-27T06:56:36+01:00",
+          "end": "2026-11-27T07:54:24+01:00",
+          "durationMin": 58,
+          "activeKcal": 404
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-27T06:36:28+01:00",
+          "end": "2026-11-27T06:56:30+01:00",
+          "durationMin": 20,
+          "activeKcal": 227
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "restingBpm": 57,
+      "hrvMs": 45,
+      "steps": 5200,
+      "activeKcal": 797,
+      "exerciseMin": 24,
+      "respiratory": 16.4,
+      "sleep": {
+        "asleepMin": 458,
+        "start": "2026-11-27T23:06:57+01:00",
+        "end": "2026-11-28T06:54:12+01:00",
+        "stages": {
+          "core": 317,
+          "deep": 42,
+          "rem": 99,
+          "awake": 9
+        }
+      },
+      "heartRate": {
+        "avg": 63,
+        "min": 47,
+        "max": 123
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "restingBpm": 58,
+      "hrvMs": 53,
+      "steps": 9345,
+      "activeKcal": 1479,
+      "exerciseMin": 123,
+      "respiratory": 17.8,
+      "sleep": {
+        "asleepMin": 287,
+        "start": "2026-11-29T01:49:42+01:00",
+        "end": "2026-11-29T06:43:52+01:00",
+        "stages": {
+          "core": 147,
+          "deep": 56,
+          "rem": 84,
+          "awake": 8
+        }
+      },
+      "heartRate": {
+        "avg": 80,
+        "min": 50,
+        "max": 152
+      },
+      "workouts": [
+        {
+          "activity": "core training",
+          "start": "2026-11-29T09:59:27+01:00",
+          "end": "2026-11-29T10:11:47+01:00",
+          "durationMin": 12,
+          "activeKcal": 64
+        },
+        {
+          "activity": "strength training",
+          "start": "2026-11-29T08:48:49+01:00",
+          "end": "2026-11-29T09:59:23+01:00",
+          "durationMin": 71,
+          "activeKcal": 468
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-11-29T08:16:19+01:00",
+          "end": "2026-11-29T08:48:45+01:00",
+          "durationMin": 32,
+          "activeKcal": 283
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "restingBpm": 52,
+      "hrvMs": 43,
+      "steps": 9704,
+      "activeKcal": 998,
+      "exerciseMin": 23,
+      "respiratory": 16.5,
+      "sleep": {
+        "asleepMin": 291,
+        "start": "2026-11-29T21:36:36+01:00",
+        "end": "2026-11-30T02:59:47+01:00",
+        "stages": {
+          "core": 193,
+          "deep": 49,
+          "rem": 49,
+          "awake": 33
+        }
+      },
+      "heartRate": {
+        "avg": 64,
+        "min": 49,
+        "max": 113
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "restingBpm": 49,
+      "hrvMs": 39,
+      "steps": 5992,
+      "activeKcal": 783,
+      "exerciseMin": 23,
+      "respiratory": 17,
+      "sleep": {
+        "asleepMin": 354,
+        "start": "2026-12-01T01:47:42+01:00",
+        "end": "2026-12-01T08:30:56+01:00",
+        "stages": {
+          "core": 188,
+          "deep": 69,
+          "rem": 98,
+          "awake": 50
+        }
+      },
+      "heartRate": {
+        "avg": 64,
+        "min": 45,
+        "max": 141
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "restingBpm": 54,
+      "hrvMs": 37,
+      "steps": 7821,
+      "activeKcal": 943,
+      "exerciseMin": 60,
+      "respiratory": 17.3,
+      "sleep": {
+        "asleepMin": 412,
+        "start": "2026-12-01T23:26:07+01:00",
+        "end": "2026-12-02T06:19:51+01:00",
+        "stages": {
+          "core": 253,
+          "deep": 34,
+          "rem": 125,
+          "awake": 2
+        }
+      },
+      "heartRate": {
+        "avg": 70,
+        "min": 49,
+        "max": 121
+      },
+      "workouts": [
+        {
+          "activity": "walking",
+          "start": "2026-12-02T07:29:38+01:00",
+          "end": "2026-12-02T08:18:31+01:00",
+          "durationMin": 49,
+          "activeKcal": 306
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "restingBpm": 55,
+      "hrvMs": 54,
+      "steps": 5574,
+      "activeKcal": 797,
+      "exerciseMin": 7,
+      "respiratory": 16.2,
+      "sleep": {
+        "asleepMin": 345,
+        "start": "2026-12-03T00:03:49+01:00",
+        "end": "2026-12-03T06:00:01+01:00",
+        "stages": {
+          "core": 201,
+          "deep": 49,
+          "rem": 96,
+          "awake": 11
+        }
+      },
+      "heartRate": {
+        "avg": 64,
+        "min": 49,
+        "max": 132
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "restingBpm": 56,
+      "hrvMs": 49,
+      "steps": 3370,
+      "activeKcal": 519,
+      "exerciseMin": 17,
+      "respiratory": 17,
+      "sleep": {
+        "asleepMin": 323,
+        "start": "2026-12-04T01:50:49+01:00",
+        "end": "2026-12-04T07:24:00+01:00",
+        "stages": {
+          "core": 193,
+          "deep": 48,
+          "rem": 83,
+          "awake": 11
+        }
+      },
+      "heartRate": {
+        "avg": 64,
+        "min": 51,
+        "max": 122
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "restingBpm": 63,
+      "hrvMs": 45,
+      "steps": 8310,
+      "activeKcal": 1497,
+      "exerciseMin": 112,
+      "respiratory": 16.4,
+      "sleep": {
+        "asleepMin": 515,
+        "start": "2026-12-04T21:59:02+01:00",
+        "end": "2026-12-05T07:13:21+01:00",
+        "stages": {
+          "core": 403,
+          "deep": 27,
+          "rem": 86,
+          "awake": 39
+        }
+      },
+      "heartRate": {
+        "avg": 84,
+        "min": 45,
+        "max": 155
+      },
+      "workouts": [
+        {
+          "activity": "strength training",
+          "start": "2026-12-05T09:29:10+01:00",
+          "end": "2026-12-05T11:18:09+01:00",
+          "durationMin": 66,
+          "activeKcal": 469
+        },
+        {
+          "activity": "elliptical",
+          "start": "2026-12-05T08:57:15+01:00",
+          "end": "2026-12-05T09:29:04+01:00",
+          "durationMin": 32,
+          "activeKcal": 350
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "restingBpm": 60,
+      "hrvMs": 36,
+      "steps": 5295,
+      "activeKcal": 735,
+      "exerciseMin": 14,
+      "respiratory": 17,
+      "sleep": {
+        "asleepMin": 416,
+        "start": "2026-12-06T01:09:56+01:00",
+        "end": "2026-12-06T08:14:41+01:00",
+        "stages": {
+          "core": 251,
+          "deep": 34,
+          "rem": 131,
+          "awake": 9
+        }
+      },
+      "heartRate": {
+        "avg": 64,
+        "min": 49,
+        "max": 106
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "restingBpm": 62,
+      "hrvMs": 39,
+      "steps": 6734,
+      "activeKcal": 791,
+      "exerciseMin": 30,
+      "respiratory": 16.5,
+      "sleep": {
+        "asleepMin": 432,
+        "start": "2026-12-06T22:38:52+01:00",
+        "end": "2026-12-07T06:00:07+01:00",
+        "stages": {
+          "core": 262,
+          "deep": 39,
+          "rem": 132,
+          "awake": 9
+        }
+      },
+      "heartRate": {
+        "avg": 68,
+        "min": 48,
+        "max": 129
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "hrvMs": 41,
+      "steps": 6862,
+      "activeKcal": 822,
+      "exerciseMin": 53,
+      "respiratory": 15.9,
+      "sleep": {
+        "asleepMin": 347,
+        "start": "2026-12-08T00:16:37+01:00",
+        "end": "2026-12-08T06:14:20+01:00",
+        "stages": {
+          "core": 223,
+          "deep": 36,
+          "rem": 88,
+          "awake": 11
+        }
+      },
+      "restingBpm": 57,
+      "heartRate": {
+        "avg": 71,
+        "min": 52,
+        "max": 116
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "restingBpm": 57,
+      "hrvMs": 40,
+      "steps": 3348,
+      "activeKcal": 603,
+      "exerciseMin": 13,
+      "heartRate": {
+        "avg": 65,
+        "min": 53,
+        "max": 102
+      },
+      "sleep": {
+        "asleepMin": 394,
+        "start": "2026-12-08T23:51:26+01:00",
+        "end": "2026-12-09T06:31:39+01:00",
+        "stages": {
+          "core": 247,
+          "deep": 52,
+          "rem": 95,
+          "awake": 7
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "restingBpm": 60,
+      "hrvMs": 35,
+      "steps": 3945,
+      "activeKcal": 729,
+      "exerciseMin": 22,
+      "heartRate": {
+        "avg": 70,
+        "min": 49,
+        "max": 121
+      },
+      "sleep": {
+        "asleepMin": 343,
+        "start": "2026-12-09T21:36:14+01:00",
+        "end": "2026-12-10T05:16:00+01:00",
+        "stages": {
+          "core": 249,
+          "deep": 26,
+          "rem": 69,
+          "awake": 117
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "restingBpm": 58,
+      "hrvMs": 40,
+      "steps": 4425,
+      "activeKcal": 751,
+      "exerciseMin": 13,
+      "heartRate": {
+        "avg": 67,
+        "min": 54,
+        "max": 108
+      },
+      "sleep": {
+        "asleepMin": 348,
+        "start": "2026-12-10T21:22:36+01:00",
+        "end": "2026-12-11T06:22:24+01:00",
+        "stages": {
+          "core": 221,
+          "deep": 33,
+          "rem": 95,
+          "awake": 192
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "restingBpm": 55,
+      "hrvMs": 41,
+      "steps": 9266,
+      "activeKcal": 992,
+      "exerciseMin": 43,
+      "heartRate": {
+        "avg": 68,
+        "min": 51,
+        "max": 129
+      },
+      "sleep": {
+        "asleepMin": 441,
+        "start": "2026-12-12T01:03:04+01:00",
+        "end": "2026-12-12T08:54:50+01:00",
+        "stages": {
+          "core": 295,
+          "deep": 38,
+          "rem": 108,
+          "awake": 31
+        }
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "hrvMs": 59,
+      "steps": 504,
+      "activeKcal": 88,
+      "heartRate": {
+        "avg": 58,
+        "min": 50,
+        "max": 72
+      },
+      "sleep": {
+        "asleepMin": 439,
+        "start": "2026-12-12T23:36:44+01:00",
+        "end": "2026-12-13T08:40:32+01:00",
+        "stages": {
+          "core": 285,
+          "deep": 39,
+          "rem": 115,
+          "awake": 105
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "restingBpm": 62,
+      "hrvMs": 43,
+      "steps": 9854,
+      "activeKcal": 1586,
+      "exerciseMin": 145,
+      "distanceM": 8390,
+      "heartRate": {
+        "avg": 82,
+        "min": 52,
+        "max": 145
+      },
+      "sleep": {
+        "asleepMin": 404,
+        "start": "2026-12-13T21:51:14+01:00",
+        "end": "2026-12-14T04:51:28+01:00",
+        "stages": {
+          "core": 260,
+          "deep": 32,
+          "rem": 113,
+          "awake": 16
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "restingBpm": 57,
+      "hrvMs": 53,
+      "steps": 4519,
+      "activeKcal": 645,
+      "exerciseMin": 23,
+      "distanceM": 3711,
+      "heartRate": {
+        "avg": 66,
+        "min": 50,
+        "max": 125
+      },
+      "sleep": {
+        "asleepMin": 264,
+        "start": "2026-12-15T01:42:55+01:00",
+        "end": "2026-12-15T06:22:05+01:00",
+        "stages": {
+          "core": 144,
+          "deep": 41,
+          "rem": 80,
+          "awake": 16
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "restingBpm": 59,
+      "hrvMs": 45,
+      "steps": 11840,
+      "activeKcal": 1095,
+      "exerciseMin": 34,
+      "distanceM": 9474,
+      "heartRate": {
+        "avg": 69,
+        "min": 54,
+        "max": 139
+      },
+      "sleep": {
+        "asleepMin": 493,
+        "start": "2026-12-15T21:28:49+01:00",
+        "end": "2026-12-16T06:00:36+01:00",
+        "stages": {
+          "core": 314,
+          "deep": 51,
+          "rem": 128,
+          "awake": 19
+        }
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "restingBpm": 61,
+      "hrvMs": 36,
+      "steps": 4043,
+      "activeKcal": 628,
+      "exerciseMin": 22,
+      "distanceM": 3291,
+      "heartRate": {
+        "avg": 66,
+        "min": 50,
+        "max": 91
+      },
+      "sleep": {
+        "asleepMin": 304,
+        "start": "2026-12-17T00:07:31+01:00",
+        "end": "2026-12-17T05:22:11+01:00",
+        "stages": {
+          "core": 184,
+          "deep": 62,
+          "rem": 59,
+          "awake": 11
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "restingBpm": 60,
+      "hrvMs": 38,
+      "steps": 5451,
+      "activeKcal": 837,
+      "exerciseMin": 24,
+      "distanceM": 4519,
+      "heartRate": {
+        "avg": 73,
+        "min": 54,
+        "max": 143
+      },
+      "sleep": {
+        "asleepMin": 333,
+        "start": "2026-12-17T23:10:35+01:00",
+        "end": "2026-12-18T04:54:46+01:00",
+        "stages": {
+          "core": 222,
+          "deep": 39,
+          "rem": 73,
+          "awake": 11
+        }
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "restingBpm": 60,
+      "hrvMs": 33,
+      "steps": 5943,
+      "activeKcal": 715,
+      "exerciseMin": 34,
+      "distanceM": 4969,
+      "heartRate": {
+        "avg": 73,
+        "min": 56,
+        "max": 145
+      },
+      "sleep": {
+        "asleepMin": 348,
+        "start": "2026-12-19T02:04:01+01:00",
+        "end": "2026-12-19T08:02:13+01:00",
+        "stages": {
+          "core": 191,
+          "deep": 62,
+          "rem": 96,
+          "awake": 10
+        }
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "restingBpm": 54,
+      "hrvMs": 48,
+      "steps": 2709,
+      "activeKcal": 671,
+      "exerciseMin": 19,
+      "distanceM": 2246,
+      "heartRate": {
+        "avg": 68,
+        "min": 49,
+        "max": 132
+      },
+      "sleep": {
+        "asleepMin": 535,
+        "start": "2026-12-19T22:50:00+01:00",
+        "end": "2026-12-20T08:59:51+01:00",
+        "stages": {
+          "core": 348,
+          "deep": 37,
+          "rem": 151,
+          "awake": 75
+        }
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "restingBpm": 59,
+      "hrvMs": 37,
+      "steps": 10333,
+      "activeKcal": 1503,
+      "exerciseMin": 131,
+      "distanceM": 8598,
+      "heartRate": {
+        "avg": 81,
+        "min": 50,
+        "max": 167
+      },
+      "sleep": {
+        "asleepMin": 272,
+        "start": "2026-12-21T01:30:42+01:00",
+        "end": "2026-12-21T06:18:52+01:00",
+        "stages": {
+          "core": 177,
+          "deep": 31,
+          "rem": 65,
+          "awake": 16
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "restingBpm": 58,
+      "hrvMs": 52,
+      "steps": 7203,
+      "activeKcal": 868,
+      "exerciseMin": 48,
+      "distanceM": 5952,
+      "heartRate": {
+        "avg": 69,
+        "min": 52,
+        "max": 117
+      },
+      "sleep": {
+        "asleepMin": 365,
+        "start": "2026-12-22T00:17:09+01:00",
+        "end": "2026-12-22T06:25:51+01:00",
+        "stages": {
+          "core": 204,
+          "deep": 62,
+          "rem": 99,
+          "awake": 4
+        }
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "restingBpm": 54,
+      "hrvMs": 67,
+      "steps": 7834,
+      "activeKcal": 1161,
+      "exerciseMin": 79,
+      "distanceM": 6516,
+      "heartRate": {
+        "avg": 78,
+        "min": 49,
+        "max": 156
+      },
+      "sleep": {
+        "asleepMin": 463,
+        "start": "2026-12-22T22:32:15+01:00",
+        "end": "2026-12-23T06:30:00+01:00",
+        "stages": {
+          "core": 281,
+          "deep": 48,
+          "rem": 134,
+          "awake": 15
+        }
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "restingBpm": 53,
+      "hrvMs": 38,
+      "steps": 8616,
+      "activeKcal": 902,
+      "exerciseMin": 33,
+      "distanceM": 7092,
+      "heartRate": {
+        "avg": 69,
+        "min": 47,
+        "max": 129
+      },
+      "sleep": {
+        "asleepMin": 172,
+        "start": "2026-12-24T06:56:49+01:00",
+        "end": "2026-12-24T10:06:56+01:00",
+        "stages": {
+          "awake": 18,
+          "unspecified": 172
+        }
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "restingBpm": 58,
+      "hrvMs": 41,
+      "steps": 2784,
+      "activeKcal": 580,
+      "exerciseMin": 14,
+      "distanceM": 2272,
+      "heartRate": {
+        "avg": 65,
+        "min": 53,
+        "max": 104
+      },
+      "sleep": {
+        "asleepMin": 441,
+        "start": "2026-12-24T22:59:19+01:00",
+        "end": "2026-12-25T08:19:08+01:00",
+        "stages": {
+          "core": 271,
+          "deep": 42,
+          "rem": 128,
+          "awake": 119
+        }
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "hrvMs": 67,
+      "steps": 7371,
+      "activeKcal": 838,
+      "distanceM": 5929,
+      "heartRate": {
+        "avg": 66,
+        "min": 46,
+        "max": 114
+      },
+      "restingBpm": 53,
+      "exerciseMin": 33,
+      "sleep": {
+        "asleepMin": 463,
+        "start": "2026-12-25T23:37:02+01:00",
+        "end": "2026-12-26T08:35:50+01:00",
+        "stages": {
+          "core": 312,
+          "deep": 41,
+          "rem": 111,
+          "awake": 76
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "restingBpm": 54,
+      "hrvMs": 41,
+      "steps": 3171,
+      "activeKcal": 541,
+      "exerciseMin": 7,
+      "distanceM": 2623,
+      "heartRate": {
+        "avg": 64,
+        "min": 52,
+        "max": 134
+      },
+      "sleep": {
+        "asleepMin": 456,
+        "start": "2026-12-26T23:38:37+01:00",
+        "end": "2026-12-27T08:39:25+01:00",
+        "stages": {
+          "core": 290,
+          "deep": 32,
+          "rem": 135,
+          "awake": 85
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "restingBpm": 59,
+      "hrvMs": 40,
+      "steps": 3568,
+      "activeKcal": 506,
+      "exerciseMin": 48,
+      "distanceM": 3066,
+      "heartRate": {
+        "avg": 80,
+        "min": 51,
+        "max": 163
+      },
+      "sleep": {
+        "asleepMin": 485,
+        "start": "2026-12-27T22:42:06+01:00",
+        "end": "2026-12-28T07:40:23+01:00",
+        "stages": {
+          "core": 387,
+          "deep": 18,
+          "rem": 80,
+          "awake": 53
+        }
+      }
+    }
+  ]
+}
