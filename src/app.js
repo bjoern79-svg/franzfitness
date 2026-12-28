@@ -530,7 +530,7 @@ function interp(pts, w) { for (let i = 1; i < pts.length; i++) { const a = pts[i
 /* ---------- UI Helfer ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let tab = "heute", openK = null, viewWeek = null, weekPick = null, strengthEx = "kh_bank", progWeek = null, coreFocus = null;
+let tab = "tagesfitness", openK = null, viewWeek = null, weekPick = null, strengthEx = "kh_bank", progWeek = null, coreFocus = null;
 let Z = { id: null, mode: "both", scale: 1 };
 const CUE = {
   kh_bank: ["An der Brust", "Nach oben drücken"],
@@ -745,10 +745,19 @@ function header() {
   ${storageOK ? "" : '<div class="note">Speichern im Browser ist gerade nicht möglich. Bitte regelmäßig exportieren.</div>'}`;
 }
 function render() {
-  let h = header();
-  if (tab === "heute") h += vHeute(); else if (tab === "woche") h += vWoche(); else if (tab === "fort") h += vFort(); else if (tab === "erfolge") h += vErfolge(); else h += vMehr();
+  let h = "";
+  document.body.classList.toggle("tfmode", tab === "tagesfitness");
+  if (tab === "tagesfitness") h = vTagesfitness();
+  else {
+    h = header();
+    if (tab === "heute") h += vHeute(); else if (tab === "woche") h += vWoche(); else if (tab === "fort") h += vFort(); else if (tab === "erfolge") h += vErfolge(); else h += vMehr();
+  }
   $("#app").innerHTML = h;
   document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  if (tab === "tagesfitness") {
+    const strip = document.querySelector(".tfdays"), on = document.querySelector(".tfday.on");
+    if (strip && on) strip.scrollLeft = Math.max(0, on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
+  }
 }
 function unitBadge(u) { return `<span class="unit u${u}">${u === "H" ? "🧳" : u}</span>`; }
 function unitName(u) { return u === "H" ? "Hotel Workout" : "Einheit " + u; }
@@ -1093,7 +1102,7 @@ function guide(id) {
 function setLog(k, id, j, field, val) { S.logs[k] = S.logs[k] || {}; const a = S.logs[k][id] = S.logs[k][id] || []; a[j] = a[j] || {}; a[j][field] = val; }
 document.addEventListener("click", ev => {
   if (ev.target.closest("a[href]")) return;
-  const t = ev.target.closest("[data-tab],[data-open],[data-wk],[data-guide],[data-zoom],[data-set],[data-add],[data-finish],[data-act],[data-coreex],[data-coreshow],[data-wkopen],[data-gow],[data-pw],[data-we],[data-shift],[data-unshift],[data-export],[data-reset],[data-close],[data-wunit],[data-wtoggle],#tstop,#tplus,#tstart,#tskip,#tfull,#tclose,#zclose,#zin,#zout,#zboth,#zstart,#zend,#modal");
+  const t = ev.target.closest("[data-tab],[data-open],[data-wk],[data-guide],[data-zoom],[data-set],[data-add],[data-finish],[data-act],[data-coreex],[data-coreshow],[data-wkopen],[data-gow],[data-pw],[data-we],[data-shift],[data-unshift],[data-export],[data-reset],[data-close],[data-wunit],[data-wtoggle],[data-tfday],[data-tfhist],[data-tfformel],#tstop,#tplus,#tstart,#tskip,#tfull,#tclose,#zclose,#zin,#zout,#zboth,#zstart,#zend,#modal");
   if (!t) return;
   const d = t.dataset;
   if (t.id === "modal") { if (ev.target.id === "modal") $("#modal").classList.remove("on"); return; }
@@ -1110,6 +1119,9 @@ document.addEventListener("click", ev => {
   if (t.id === "zboth" || t.id === "zstart" || t.id === "zend") { Z.mode = t.id === "zstart" ? "start" : t.id === "zend" ? "end" : "both"; Z.scale = 1; paintZoom(); return; }
   if (d.zoom) { openZoom(d.zoom); return; }
   if (d.wtoggle !== undefined) { setWeekOpen(!weekOpen()); render(); return; }
+  if (d.tfday) { tfDay = d.tfday; tab = "tagesfitness"; render(); scrollTo(0, 0); return; }
+  if (d.tfhist !== undefined) { tfHistOpen = !tfHistOpen; render(); return; }
+  if (d.tfformel !== undefined) { tfFormelOpen = !tfFormelOpen; render(); return; }
   if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.open) { openK = d.open; render(); $("#sess").scrollIntoView({ behavior: "smooth" }); return; }
   if (d.wk) { weekPick = +d.wk; openK = weekPick + ":0"; render(); return; }
@@ -1201,7 +1213,7 @@ if (/^https?:/.test(location.protocol)) {
   const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.json"; document.head.appendChild(l);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
 }
-window.FF = { S: () => S, stats, xpInfo, badges, records, okWeek, kraftCount, sess, setsFor, save, load, render, coreCount, coreGoal, coreOk, hasFig, exerciseIds: () => EXDATA.map(e => e.id), localDay, stampDone, doneValue, ymdStr, shownDate: (w, s) => shownDate(sess(w, s)) };
+window.FF = { S: () => S, stats, xpInfo, badges, records, okWeek, kraftCount, sess, setsFor, save, load, render, coreCount, coreGoal, coreOk, hasFig, exerciseIds: () => EXDATA.map(e => e.id), localDay, stampDone, doneValue, ymdStr, shownDate: (w, s) => shownDate(sess(w, s)), tfScore, tfDay: () => tfDay };
 (function () {
   const stage = $("#zstage"); if (!stage) return;
   let pinch = null;

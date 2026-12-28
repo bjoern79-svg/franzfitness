@@ -1,0 +1,44 @@
+.tf{padding-bottom:8px}
+.tfhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:4px 2px 12px}
+.tfbrand{font-size:26px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.tfstand{font-size:12px;color:#9aa6b5;text-align:right;line-height:1.25;max-width:46%}
+.tfdays{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;-webkit-overflow-scrolling:touch}
+.tfday{flex:0 0 72px;min-height:78px;border-radius:18px;background:#151b24;border:1.5px solid #2a3444;color:#d5deea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px}
+.tfday b{font-size:16px}
+.tfday i{width:7px;height:7px;border-radius:50%;background:#5b6b80;margin-top:3px}
+.tfday i.ok{background:#3ddc97}.tfday i.mid{background:#4da3ff}.tfday i.warn{background:#ff9f43}.tfday i.na{background:#5b6b80}
+.tfday.on{border-color:#6ea8ff;box-shadow:0 0 0 1px #6ea8ff inset;background:#182233}
+.tfhero{display:flex;gap:12px;align-items:center;background:#141a22;border:1.5px solid #2a3444;border-radius:24px;padding:12px;margin-bottom:10px}
+.tfheart{width:56px;height:56px;flex:none;animation:tfpulse 1.6s ease-in-out infinite}
+.tfheart svg{width:56px;height:56px;display:block}
+@keyframes tfpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.tfkicker{font-size:13px;color:#9aa6b5;margin-bottom:4px}
+.tfhero-title{font-size:20px;font-weight:800;line-height:1.2}
+.tfscoreline{margin-top:6px;font-size:15px;font-weight:700;color:#c9d4e3}
+.tfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfcard{background:#141a22;border:1.5px solid #2a3444;border-radius:22px;padding:12px;margin-bottom:10px;position:relative;overflow:hidden;min-height:44px}
+.tftitle{font-size:16px;font-weight:800;margin-bottom:6px}
+.tfbig{font-size:32px;font-weight:800;line-height:1.05;margin-top:8px}
+.tfsub{font-size:14px;color:#c5d0dc;line-height:1.3;margin-top:3px}
+.tfakku{min-height:196px;display:flex;flex-direction:column}
+.tfwave{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;pointer-events:none}
+.tfakku .tfbig,.tfakku .tfsub,.tfakku .tftitle{position:relative;z-index:1}
+.tfakku .tfbig{margin-top:auto;font-size:36px}
+.tfgauge,.tfmount{width:100%;height:auto;display:block}
+.tfsleepbar{position:relative;height:18px;border-radius:10px;overflow:hidden;background:#243041;display:flex;margin:10px 0 4px}
+.tfsleepbar i{display:block;height:100%}
+.tfsleepbar .core{background:#4da3ff}.tfsleepbar .deep{background:#3d6dff}.tfsleepbar .rem{background:#7ad7ff}.tfsleepbar .unst{background:#6f86a8}
+.tfsleepbar em{position:absolute;top:-4px;bottom:-4px;right:18%;width:3px;background:#fff;border-radius:2px}
+.tfsleepbar.empty{background:#243041}
+.tfakt .tfbig{margin-top:4px}
+.tfreco .tfrecotext{font-size:17px;line-height:1.35;font-weight:650}
+.tftips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tftip{min-height:118px;margin-bottom:0}
+.tffold{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-size:18px;font-weight:800;min-height:56px}
+.tfhistrow{width:100%;display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid #243041;font-size:16px;text-align:left}
+.tfhistrow:first-child{border-top:0}
+.tfformel p{font-size:15px;line-height:1.4;margin:0 0 8px;color:#d5deea}
+.nav.six button{min-width:0;flex:1;padding:4px 2px;font-size:10px}
+.nav.six svg{width:22px;height:22px}
+body.tfmode{background:#0b0f14}
+body.tfmode .wrap{max-width:560px}

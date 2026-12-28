@@ -5,6 +5,21 @@
   ""
  ],
  [
+  "Start Screen ist Tagesfitness",
+  true,
+  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nHeute, Montag 28.12. · Status Normal\nAlles im grüne"
+ ],
+ [
+  "Tagesfitness startet mit 28.12.2026",
+  true,
+  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nHeute, Montag 28.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\nScor"
+ ],
+ [
+  "Tagesfitness ohne persönlichen Namen",
+  true,
+  ""
+ ],
+ [
   "Tag 1 zeigt Start 20.11.2026",
   true,
   ""
@@ -235,7 +250,7 @@
   "{\"utc\": \"2026-11-23\", \"localDate\": 24, \"localWd\": 2, \"stampD\": 24, \"stampM\": 11, \"stampY\": 2026, \"earlyDate\": 24, \"earlyWd\": 2, \"storedDate\": 24, \"storedWd\": 2, \"rawDay\": 24, \"rawLog\": 20}"
  ],
  [
-  "Service Worker Cache ist franz-fitness-v10",
+  "Service Worker Cache ist franz-fitness-v11",
   true,
   ""
  ],
@@ -341,6 +356,86 @@
  ],
  [
   "Keine Fehler in Wochenansicht",
+  true,
+  ""
+ ],
+ [
+  "Score 28.12 liegt bei 74 bis 75 und Normal",
+  true,
+  "{\"r\": 74, \"s\": \"Normal\", \"score\": 74.26294948950567}"
+ ],
+ [
+  "Score 27.12 liegt bei 81 bis 82 und Gut erholt",
+  true,
+  "{\"r\": 81, \"s\": \"Gut erholt\"}"
+ ],
+ [
+  "Score 26.12 ist 98 und Gut erholt",
+  true,
+  "{\"r\": 98, \"s\": \"Gut erholt\"}"
+ ],
+ [
+  "24.12 hat Schlaf ohne Phasen",
+  true,
+  "{\"asleepMin\": 172, \"start\": \"2026-12-24T06:56:49+01:00\", \"end\": \"2026-12-24T10:06:56+01:00\", \"stages\": {\"awake\": 18, \"unspecified\": 172}}"
+ ],
+ [
+  "13.12 ohne Ruhepuls bleibt ohne erfundenen Score",
+  true,
+  "[\"Ruhepuls\"]"
+ ],
+ [
+  "28.12 zeigt echte Werte",
+  true,
+  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nHeute, Montag 28.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\nScore 74\nTagesakku\n74%\nBereit für den Tag\nHRV und Balance\ntief\nhoch\n40 ms\n9 % unter Basis 44,2\nRuhepuls 59 bpm\nUnter der Basis\nSchlaf\n8h 5m\nKern 387 · Tief 18 · REM 80 Min.\nZiel 7h 30m"
+ ],
+ [
+  "28.12 Status Normal",
+  true,
+  "Status Normal\nAlles im grünen Bereich, s"
+ ],
+ [
+  "Tagesfitness mobil lesbar und ohne Seitenscroll",
+  true,
+  "{'title': 20, 'big': 36, 'overflow': True, 'nav': 10}"
+ ],
+ [
+  "Aktueller Tag ist in der Tagesauswahl sichtbar",
+  true,
+  "{'text': 'Heute 28.12.', 'left': 304, 'right': 376, 'vw': 390}"
+ ],
+ [
+  "27.12 zeigt Gut erholt",
+  true,
+  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nSonntag 27.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 81\nTagesakku\n81%\nB"
+ ],
+ [
+  "26.12 zeigt Score 98",
+  true,
+  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nSamstag 26.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 98\nTagesakku\n98%\nB"
+ ],
+ [
+  "24.12 zeigt Schlaf ohne Phasenaufteilung",
+  true,
+  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nDonnerstag 24.12. · Status Vorsicht\nHeute lieber ruhig bleiben und dem Körper Zeit geben\nScore 57\nTagesakku\n57%\nHeute schonen\nHRV und Balance\ntief\nhoch"
+ ],
+ [
+  "Tagesfitness Texte ohne Gedankenstrich und ohne Namen",
+  true,
+  "{'dash': False, 'name': False}"
+ ],
+ [
+  "Historie und Formel lassen sich aufklappen",
+  true,
+  ", mindestens 7 Tage.\n\nStatus: ab 80 Gut erholt, 60 bis 79 Normal, unter 60 Vorsicht. Gut erholt wird auf Normal begrenzt, wenn der Ruhepuls mehr als 8 bpm über der Basis liegt oder die HRV mehr als 25 % unter der Basis liegt.\n\nHeute: P HRV 55,1, P Ruhepuls 92,8, P Schlaf 38,2, Abzug 1,9, Score 56,7."
+ ],
+ [
+  "Trainingstab bleibt erreichbar",
+  true,
+  ""
+ ],
+ [
+  "Keine Fehler in Tagesfitness",
   true,
   ""
  ]
