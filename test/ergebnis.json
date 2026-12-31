@@ -7,12 +7,12 @@
  [
   "Start Screen ist Tagesfitness",
   true,
-  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nHeute, Montag 28.12. · Status Normal\nAlles im grüne"
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nHeute, Donnerstag 31.12. · Status Normal\nAlles im g"
  ],
  [
-  "Tagesfitness startet mit 28.12.2026",
+  "Tagesfitness startet mit 31.12.2026",
   true,
-  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nHeute, Montag 28.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\nScor"
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nHeute, Donnerstag 31.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\n"
  ],
  [
   "Tagesfitness ohne persönlichen Namen",
@@ -250,7 +250,7 @@
   "{\"utc\": \"2026-11-23\", \"localDate\": 24, \"localWd\": 2, \"stampD\": 24, \"stampM\": 11, \"stampY\": 2026, \"earlyDate\": 24, \"earlyWd\": 2, \"storedDate\": 24, \"storedWd\": 2, \"rawDay\": 24, \"rawLog\": 20}"
  ],
  [
-  "Service Worker Cache ist franz-fitness-v11",
+  "Service Worker Cache ist franz-fitness-v12",
   true,
   ""
  ],
@@ -360,9 +360,24 @@
   ""
  ],
  [
-  "Score 28.12 liegt bei 74 bis 75 und Normal",
+  "Score 31.12 liegt bei 63 und Normal",
   true,
-  "{\"r\": 74, \"s\": \"Normal\", \"score\": 74.26294948950567}"
+  "{\"r\": 63, \"s\": \"Normal\", \"score\": 62.663807982740025, \"latest\": \"2026-12-31\"}"
+ ],
+ [
+  "Score 30.12 liegt bei 93 und Gut erholt",
+  true,
+  "{\"r\": 93, \"s\": \"Gut erholt\"}"
+ ],
+ [
+  "Score 29.12 liegt bei 69 und Normal",
+  true,
+  "{\"r\": 69, \"s\": \"Normal\"}"
+ ],
+ [
+  "Score 28.12 liegt bei 60 und Vorsicht",
+  true,
+  "{\"r\": 60, \"s\": \"Vorsicht\", \"score\": 59.86420252103356}"
  ],
  [
   "Score 27.12 liegt bei 81 bis 82 und Gut erholt",
@@ -385,12 +400,17 @@
   "[\"Ruhepuls\"]"
  ],
  [
-  "28.12 zeigt echte Werte",
+  "31.12 ohne Trainingsminuten erfindet keinen Wert",
   true,
-  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nHeute, Montag 28.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\nScore 74\nTagesakku\n74%\nBereit für den Tag\nHRV und Balance\ntief\nhoch\n40 ms\n9 % unter Basis 44,2\nRuhepuls 59 bpm\nUnter der Basis\nSchlaf\n8h 5m\nKern 387 · Tief 18 · REM 80 Min.\nZiel 7h 30m"
+  "{\"date\": \"2026-12-31\", \"restingBpm\": 56, \"hrvMs\": 42, \"steps\": 96, \"activeKcal\": 68, \"distanceM\": 86, \"heartRate\": {\"avg\": 61, \"min\": 51, \"max\": 84}, \"sleep\": {\"asleepMin\": 287, \"start\": \"2026-12-30T23:42:29+01:00\", \"end\": \"2026-12-31T06:32:12+01:00\", \"stages\": {\"core\": 179, \"deep\": 31, \"rem\": 77, \"awake\": 123}}}"
  ],
  [
-  "28.12 Status Normal",
+  "31.12 zeigt echte Werte",
+  true,
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nHeute, Donnerstag 31.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\nScore 63\nTagesakku\n63%\nBereit für den Tag\nHRV und Balance\ntief\nhoch\n42 ms\n5 % unter Basis 44,1\nRuhepuls 56 bpm\nIm normalen Bereich\nSchlaf\n4h 47m\nKern 179 · Tief 31 · REM 77 Min.\nZiel 7h 30m\nSchlaf war"
+ ],
+ [
+  "31.12 Status Normal",
   true,
   "Status Normal\nAlles im grünen Bereich, s"
  ],
@@ -402,22 +422,37 @@
  [
   "Aktueller Tag ist in der Tagesauswahl sichtbar",
   true,
-  "{'text': 'Heute 28.12.', 'left': 304, 'right': 376, 'vw': 390}"
+  "{'text': 'Heute 31.12.', 'left': 304, 'right': 376, 'vw': 390}"
+ ],
+ [
+  "30.12 zeigt Score 93",
+  true,
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nMittwoch 30.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 93\nTagesakku\n93%\n"
+ ],
+ [
+  "29.12 zeigt Score 69",
+  true,
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nDienstag 29.12. · Status Normal\nAlles im grünen Bereich, schön gleichmäßig weiter\nScore 69\nTagesakku\n69%\nBereit"
+ ],
+ [
+  "28.12 zeigt den vollen Tag",
+  true,
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nMontag 28.12. · Status Vorsicht\nHeute lieber ruhig bleiben und dem Körper Zeit geben\nScore 60\nTagesakku\n60%\nBereit für den Tag\nHRV und Balance\ntief\nhoc"
  ],
  [
   "27.12 zeigt Gut erholt",
   true,
-  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nSonntag 27.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 81\nTagesakku\n81%\nB"
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nSonntag 27.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 81\nTagesakku\n81%\nB"
  ],
  [
   "26.12 zeigt Score 98",
   true,
-  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nSamstag 26.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 98\nTagesakku\n98%\nB"
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nSamstag 26.12. · Status Gut erholt\nGut erholt, der Tag kann ruhig etwas mehr verlangen\nScore 98\nTagesakku\n98%\nB"
  ],
  [
   "24.12 zeigt Schlaf ohne Phasenaufteilung",
   true,
-  "Franz Fitness\nStand 28.12.2026, 10:35 Uhr MEZ\nMo\n21.12.\nDi\n22.12.\nMi\n23.12.\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nHeute\n28.12.\nDonnerstag 24.12. · Status Vorsicht\nHeute lieber ruhig bleiben und dem Körper Zeit geben\nScore 57\nTagesakku\n57%\nHeute schonen\nHRV und Balance\ntief\nhoch"
+  "Franz Fitness\nStand 31.12.2026, 09:28 Uhr MEZ\nDo\n24.12.\nFr\n25.12.\nSa\n26.12.\nSo\n27.12.\nMo\n28.12.\nDi\n29.12.\nMi\n30.12.\nHeute\n31.12.\nDonnerstag 24.12. · Status Vorsicht\nHeute lieber ruhig bleiben und dem Körper Zeit geben\nScore 57\nTagesakku\n57%\nHeute schonen\nHRV und Balance\ntief\nhoch"
  ],
  [
   "Tagesfitness Texte ohne Gedankenstrich und ohne Namen",

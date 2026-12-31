@@ -22,7 +22,7 @@ with sync_playwright() as p:
     start = pg.inner_text("#app")
     ok("Laden ohne Konsolenfehler", not errs, "; ".join(errs))
     ok("Start Screen ist Tagesfitness", "Tagesakku" in start and "HRV und Balance" in start and pg.locator('.nav button.on').get_attribute("data-tab") == "tagesfitness", start[:180])
-    ok("Tagesfitness startet mit 28.12.2026", "28.12." in start and "Stand 28.12.2026, 10:35 Uhr MEZ" in start, start[:220])
+    ok("Tagesfitness startet mit 31.12.2026", "31.12." in start and "Stand 31.12.2026, 09:28 Uhr MEZ" in start, start[:220])
     ok("Tagesfitness ohne persönlichen Namen", "Bjoern" not in start and "Bjoern" not in pg.inner_text("body"))
     pg.click('[data-tab="heute"]')
     pg.wait_for_timeout(250)
@@ -248,7 +248,7 @@ with sync_playwright() as p:
     ok("Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist", ber["storedDate"] == 24 and ber["storedWd"] == 2 and ber["rawDay"] == 24 and ber["rawLog"] == 20, json.dumps(ber))
     b.close()
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-ok("Service Worker Cache ist franz-fitness-v11", 'const C="franz-fitness-v11"' in sw)
+ok("Service Worker Cache ist franz-fitness-v12", 'const C="franz-fitness-v12"' in sw)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -476,6 +476,9 @@ with sync_playwright() as p:
     pg.goto(URL)
     pg.wait_for_timeout(500)
     scores = pg.evaluate("""() => ({
+      d31: FF.tfScore('2026-12-31'),
+      d30: FF.tfScore('2026-12-30'),
+      d29: FF.tfScore('2026-12-29'),
       d28: FF.tfScore('2026-12-28'),
       d27: FF.tfScore('2026-12-27'),
       d26: FF.tfScore('2026-12-26'),
@@ -483,14 +486,18 @@ with sync_playwright() as p:
       d13: FF.tfScore('2026-12-13'),
       latest: FF.tfDay()
     })""")
-    ok("Score 28.12 liegt bei 74 bis 75 und Normal", scores["d28"]["rounded"] in (74, 75) and scores["d28"]["status"] == "Normal", json.dumps({"r": scores["d28"]["rounded"], "s": scores["d28"]["status"], "score": scores["d28"]["score"]}))
+    ok("Score 31.12 liegt bei 63 und Normal", scores["d31"]["rounded"] == 63 and scores["d31"]["status"] == "Normal" and scores["latest"] == "2026-12-31", json.dumps({"r": scores["d31"]["rounded"], "s": scores["d31"]["status"], "score": scores["d31"]["score"], "latest": scores["latest"]}))
+    ok("Score 30.12 liegt bei 93 und Gut erholt", scores["d30"]["rounded"] == 93 and scores["d30"]["status"] == "Gut erholt", json.dumps({"r": scores["d30"]["rounded"], "s": scores["d30"]["status"]}))
+    ok("Score 29.12 liegt bei 69 und Normal", scores["d29"]["rounded"] == 69 and scores["d29"]["status"] == "Normal", json.dumps({"r": scores["d29"]["rounded"], "s": scores["d29"]["status"]}))
+    ok("Score 28.12 liegt bei 60 und Vorsicht", scores["d28"]["rounded"] == 60 and scores["d28"]["status"] == "Vorsicht", json.dumps({"r": scores["d28"]["rounded"], "s": scores["d28"]["status"], "score": scores["d28"]["score"]}))
     ok("Score 27.12 liegt bei 81 bis 82 und Gut erholt", scores["d27"]["rounded"] in (81, 82) and scores["d27"]["status"] == "Gut erholt", json.dumps({"r": scores["d27"]["rounded"], "s": scores["d27"]["status"]}))
     ok("Score 26.12 ist 98 und Gut erholt", scores["d26"]["rounded"] == 98 and scores["d26"]["status"] == "Gut erholt", json.dumps({"r": scores["d26"]["rounded"], "s": scores["d26"]["status"]}))
     ok("24.12 hat Schlaf ohne Phasen", scores["d24"]["day"]["sleep"]["asleepMin"] == 172 and "unspecified" in scores["d24"]["day"]["sleep"]["stages"], json.dumps(scores["d24"]["day"]["sleep"]))
     ok("13.12 ohne Ruhepuls bleibt ohne erfundenen Score", scores["d13"]["ready"] is False and scores["d13"]["day"].get("restingBpm") is None, json.dumps(scores["d13"]["missing"]))
-    view28 = pg.inner_text("#app")
-    ok("28.12 zeigt echte Werte", "40 ms" in view28 and "Ruhepuls 59 bpm" in view28 and "8h 5m" in view28 and "Kern 387" in view28 and "48 Min." in view28 and "3.568 Schritte" in view28, view28[:400])
-    ok("28.12 Status Normal", "Status Normal" in view28 and "74%" in view28 or "75%" in view28, view28[view28.find("Status"):view28.find("Status")+40] if "Status" in view28 else view28[:120])
+    ok("31.12 ohne Trainingsminuten erfindet keinen Wert", scores["d31"]["day"].get("exerciseMin") is None, json.dumps(scores["d31"]["day"]))
+    view31 = pg.inner_text("#app")
+    ok("31.12 zeigt echte Werte", "42 ms" in view31 and "Ruhepuls 56 bpm" in view31 and "4h 47m" in view31 and "96 Schritte" in view31 and "Noch nicht erfasst" in view31, view31[:420])
+    ok("31.12 Status Normal", "Status Normal" in view31 and "63%" in view31, view31[view31.find("Status"):view31.find("Status")+40] if "Status" in view31 else view31[:120])
     fonts = pg.evaluate("""() => ({
       title: parseFloat(getComputedStyle(document.querySelector('.tfhero-title')).fontSize),
       big: parseFloat(getComputedStyle(document.querySelector('.tfbig')).fontSize),
@@ -503,7 +510,19 @@ with sync_playwright() as p:
       const r = on.getBoundingClientRect();
       return {text: on.innerText.replace(/\\s+/g,' ').trim(), left: r.left, right: r.right, vw: innerWidth};
     }""")
-    ok("Aktueller Tag ist in der Tagesauswahl sichtbar", "28.12." in visible["text"] and visible["left"] >= 0 and visible["right"] <= visible["vw"] + 1, str(visible))
+    ok("Aktueller Tag ist in der Tagesauswahl sichtbar", "31.12." in visible["text"] and visible["left"] >= 0 and visible["right"] <= visible["vw"] + 1, str(visible))
+    pg.click('[data-tfday="2026-12-30"]')
+    pg.wait_for_timeout(200)
+    view30 = pg.inner_text("#app")
+    ok("30.12 zeigt Score 93", "30.12." in view30 and "93%" in view30 and "51 ms" in view30 and "Gut erholt" in view30, view30[:240])
+    pg.click('[data-tfday="2026-12-29"]')
+    pg.wait_for_timeout(200)
+    view29 = pg.inner_text("#app")
+    ok("29.12 zeigt Score 69", "29.12." in view29 and "69%" in view29 and "36 ms" in view29 and "Normal" in view29, view29[:240])
+    pg.click('[data-tfday="2026-12-28"]')
+    pg.wait_for_timeout(200)
+    view28 = pg.inner_text("#app")
+    ok("28.12 zeigt den vollen Tag", "28.12." in view28 and "31 ms" in view28 and "Ruhepuls 64 bpm" in view28 and "8.084 Schritte" in view28 and "151 Min." in view28 and "60%" in view28, view28[:280])
     pg.click('[data-tfday="2026-12-27"]')
     pg.wait_for_timeout(200)
     view27 = pg.inner_text("#app")
