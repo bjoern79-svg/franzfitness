@@ -1,13 +1,13 @@
 {
-  "stand": "2026-12-28T10:35:24+01:00",
-  "standLabel": "28.12.2026, 10:35 Uhr MEZ",
+  "stand": "2026-12-31T09:28:03+01:00",
+  "standLabel": "31.12.2026, 09:28 Uhr MEZ",
   "timeZone": "Europe/Berlin",
   "latestHeartRate": {
-    "bpm": 135,
-    "at": "2026-12-28T10:35:24+01:00"
+    "bpm": 60,
+    "at": "2026-12-31T09:28:03+01:00"
   },
   "from": "2026-11-05",
-  "to": "2026-12-28",
+  "to": "2026-12-31",
   "days": [
     {
       "date": "2026-11-05",
@@ -1562,14 +1562,14 @@
     },
     {
       "date": "2026-12-28",
-      "restingBpm": 59,
-      "hrvMs": 40,
-      "steps": 3568,
-      "activeKcal": 506,
-      "exerciseMin": 48,
-      "distanceM": 3066,
+      "restingBpm": 64,
+      "hrvMs": 31,
+      "steps": 8084,
+      "activeKcal": 1644,
+      "exerciseMin": 151,
+      "distanceM": 6736,
       "heartRate": {
-        "avg": 80,
+        "avg": 87,
         "min": 51,
         "max": 163
       },
@@ -1582,6 +1582,80 @@
           "deep": 18,
           "rem": 80,
           "awake": 53
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "restingBpm": 55,
+      "hrvMs": 36,
+      "steps": 9063,
+      "activeKcal": 901,
+      "exerciseMin": 21,
+      "distanceM": 7144,
+      "heartRate": {
+        "avg": 65,
+        "min": 51,
+        "max": 96
+      },
+      "sleep": {
+        "asleepMin": 497,
+        "start": "2026-12-28T23:44:26+01:00",
+        "end": "2026-12-29T09:36:16+01:00",
+        "stages": {
+          "core": 318,
+          "deep": 62,
+          "rem": 117,
+          "awake": 95
+        }
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "restingBpm": 53,
+      "hrvMs": 51,
+      "steps": 3377,
+      "activeKcal": 1108,
+      "exerciseMin": 113,
+      "distanceM": 2756,
+      "heartRate": {
+        "avg": 74,
+        "min": 49,
+        "max": 127
+      },
+      "sleep": {
+        "asleepMin": 454,
+        "start": "2026-12-29T23:38:26+01:00",
+        "end": "2026-12-30T09:04:46+01:00",
+        "stages": {
+          "core": 345,
+          "deep": 43,
+          "rem": 67,
+          "awake": 112
+        }
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "restingBpm": 56,
+      "hrvMs": 42,
+      "steps": 96,
+      "activeKcal": 68,
+      "distanceM": 86,
+      "heartRate": {
+        "avg": 61,
+        "min": 51,
+        "max": 84
+      },
+      "sleep": {
+        "asleepMin": 287,
+        "start": "2026-12-30T23:42:29+01:00",
+        "end": "2026-12-31T06:32:12+01:00",
+        "stages": {
+          "core": 179,
+          "deep": 31,
+          "rem": 77,
+          "awake": 123
         }
       }
     }
