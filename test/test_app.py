@@ -70,6 +70,8 @@ with sync_playwright() as p:
     sheet = pg.inner_text("#sheet")
     ok("Anleitung mit Bild und Ersatz", "Typische Fehler" in sheet and "Insignia Series Chest Press" in sheet and pg.locator("#sheet img.fig").count() == 1)
     ok("Anleitung groß und mit Stichwort", "An der Brust" in sheet and "Rot zeigt den Zielmuskel" in sheet)
+    ok("Bankdrücken zeigt Hauptmuskel und Muskelbild", "Hauptmuskeln" in sheet and "Brust" in sheet and "Trizeps" in sheet and pg.locator("#sheet img.muscleimg").count() == 1)
+    ok("Bestehender Videolink bleibt in der Anleitung", "Video ansehen" in sheet)
     ok("Jede Übung hat eine eigene Skizze", pg.evaluate("() => FF.exerciseIds().every(id => FF.hasFig(id))"))
     pg.click("[data-close]")
     links = pg.evaluate("""() => [...document.querySelectorAll('a.vlink')].map(a => ({t: a.textContent, h: a.href, target: a.target, rel: a.rel}))""")
@@ -248,7 +250,7 @@ with sync_playwright() as p:
     ok("Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist", ber["storedDate"] == 24 and ber["storedWd"] == 2 and ber["rawDay"] == 24 and ber["rawLog"] == 20, json.dumps(ber))
     b.close()
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-ok("Service Worker Cache ist franz-fitness-v12", 'const C="franz-fitness-v12"' in sw)
+ok("Service Worker Cache ist franz-fitness-v13", 'const C="franz-fitness-v13"' in sw)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -550,6 +552,47 @@ with sync_playwright() as p:
     pg.wait_for_timeout(200)
     ok("Trainingstab bleibt erreichbar", "Franz Fitness" in pg.inner_text("#app") and pg.locator('.nav button.on').get_attribute("data-tab") == "heute")
     ok("Keine Fehler in Tagesfitness", not e4, "; ".join(e4))
+    ctx.close()
+    b.close()
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    dev = dict(p.devices["iPhone 13"])
+    ctx = b.new_context(**dev, timezone_id="Europe/Berlin", locale="de-DE")
+    pg = ctx.new_page()
+    e5 = []
+    pg.on("console", lambda m: e5.append(m.type + ": " + m.text) if m.type == "error" else None)
+    pg.on("pageerror", lambda e: e5.append("pageerror: " + str(e)))
+    pg.goto(URL + "?heute=2026-12-28")
+    pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(250)
+    muscles = pg.evaluate("""() => {
+      const ids = ["kh_bank","hs_schraeg","schraegbank","fliegende","brustpresse","multipresse","liegestuetz"];
+      return ids.map(id => {
+        const e = EXDATA.find(x => x.id === id);
+        return {id, mk: e && e.mk, haupt: e && e.haupt, neben: e && e.neben, bild: e && e.muskelbild};
+      });
+    }""")
+    ok("Sieben Brustübungen haben Muskeldaten", all(x["mk"] and x["haupt"] == ["Brust"] and x["neben"] and x["bild"] for x in muscles), json.dumps(muscles, ensure_ascii=False))
+    ok("Butterfly ist Pec Deck und ohne Trizeps", any(x["id"] == "fliegende" and x["mk"] == "machine-pec-fly" and x["neben"] == ["Schultern"] for x in muscles), json.dumps(muscles, ensure_ascii=False))
+    ok("Schrägbankdrücken ist Incline Dumbbell Press", any(x["id"] == "schraegbank" and x["mk"] == "dumbbell-incline-bench-press" for x in muscles))
+    pg.click('[data-guide="schraegbank"]')
+    pg.wait_for_timeout(200)
+    sch = pg.inner_text("#sheet")
+    ok("Schrägbank Anleitung zeigt Muskeln und Bild", "Schrägbankdrücken Kurzhanteln" in sch and "Hauptmuskeln" in sch and "Schultern" in sch and pg.locator("#sheet img.muscleimg").get_attribute("src") == "muscles/schraegbank.png", sch[:180])
+    pg.click("[data-close]")
+    pg.click('[data-guide="fliegende"]')
+    pg.wait_for_timeout(200)
+    fly = pg.inner_text("#sheet")
+    ok("Butterfly Anleitung zeigt Muskeln und Bild", "Butterfly" in fly and "Hauptmuskeln" in fly and "Schultern" in fly and "Trizeps" not in fly.split("Nebenmuskeln")[1].split("Muskelbild")[0] and pg.locator("#sheet img.muscleimg").get_attribute("src") == "muscles/fliegende.png", fly[:180])
+    pg.click("[data-close]")
+    pg.click('[data-tab="mehr"]')
+    pg.wait_for_timeout(200)
+    credits = pg.inner_text("#credits")
+    ok("Quellenhinweis nennt MoveKit und BodyParts3D", "MoveKit" in credits and "CC BY 4.0" in credits and "BodyParts3D" in credits and "human-muscle-rig" in credits, credits[:240])
+    ok("Keine MoveKit Clip URL in der App", "previews.movekit.com" not in pg.content())
+    ok("Keine Fehler in Muskelansicht", not e5, "; ".join(e5))
     ctx.close()
     b.close()
 

@@ -13,9 +13,11 @@ json.dump({"name": "Franz Fitness", "short_name": "Franz Fitness", "description"
  "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, open(os.path.join(ROOT, "manifest.json"), "w"), ensure_ascii=False, indent=1)
 ill_dir = os.path.join(ROOT, "illustrations")
 pics = sorted(n for n in os.listdir(ill_dir) if n.endswith(".webp")) if os.path.isdir(ill_dir) else []
-files = ["./", "./index.html", "./manifest.json", "./data/tagesfitness.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"] + ["./illustrations/" + n for n in pics]
+mus_dir = os.path.join(ROOT, "muscles")
+muscles = sorted(n for n in os.listdir(mus_dir) if n.endswith(".png")) if os.path.isdir(mus_dir) else []
+files = ["./", "./index.html", "./manifest.json", "./data/tagesfitness.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"] + ["./illustrations/" + n for n in pics] + ["./muscles/" + n for n in muscles]
 open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write('''// Franz Fitness Service Worker: speichert die App fuer Offline Nutzung (nur bei https oder localhost aktiv)
-const C="franz-fitness-v12";const F=%s;
+const C="franz-fitness-v13";const F=%s;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;})))});

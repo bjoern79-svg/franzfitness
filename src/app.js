@@ -577,6 +577,19 @@ function figBlock(id) {
   const name = EXD[id] ? EXD[id].name : id;
   return `<div class="figwrap"><button type="button" class="figbtn" data-zoom="${id}" aria-label="Abbildung vergrößern, ${esc(name)}">${figPicture(id)}</button><div class="cued"><div><b>Start</b> ${esc(cue[0])}</div><div><b>Ende</b> ${esc(cue[1])}</div></div><div class="legend"><i></i>Rot zeigt den Zielmuskel. Tippen vergrößert.</div></div>`;
 }
+function muscleBlock(e) {
+  if (!e || !e.haupt) return "";
+  const haupt = (e.haupt || []).join(", ");
+  const neben = (e.neben || []).join(", ");
+  return `<div class="musclebox">
+    <h3>Muskeln</h3>
+    <div class="muscleline"><b>Hauptmuskeln</b> ${esc(haupt)}</div>
+    <div class="muscleline"><b>Nebenmuskeln</b> ${esc(neben || "keine Angabe")}</div>
+    ${e.muskelbild ? `<img class="muscleimg" src="${esc(e.muskelbild)}" alt="Muskelbild ${esc(e.name)}" loading="lazy">` : ""}
+    <div class="musclelegend"><span><i class="p"></i>Hauptmuskel</span><span><i class="s"></i>Nebenmuskel</span></div>
+    <div class="xs mu">Muskelgruppen aus den freien MoveKit Daten. Das Bild zeigt den großen Brustmuskel rot und die Nebenmuskeln orange. MoveKit 3D Clips sind für diese öffentliche App nicht freigegeben und fehlen deshalb.</div>
+  </div>`;
+}
 function videoLink(id) {
   const e = EXD[id];
   const url = e && e.video;
@@ -1051,7 +1064,8 @@ function vMehr() {
   <div class="card"><h2>💾 Daten</h2><div class="sm mu">Alles bleibt auf diesem Gerät (localStorage). Exportiere regelmäßig als Sicherung, z.B. nach jedem Check.</div>
   <div class="grid2" style="margin-top:10px"><button class="btn sec" data-export>Exportieren</button><label class="btn sec">Importieren<input type="file" accept="application/json,.json" data-import style="display:none"></label></div>
   <button class="btn warn full" style="margin-top:8px" data-reset>Alle Daten zurücksetzen</button></div>
-  <div class="card"><h2>ℹ️ Über die App</h2><div class="sm">Franz Fitness v5 · Plan Woche 1 bis 21. Tag 1 ist Freitag 20.11.2026 mit Einheit A, Ende Sonntag 11.4.2027. Deload in Woche 12 vom 1.2. bis 7.2.2027. Körperfett in den Wochen 4, 8, 12, 16, 20 und 21. Offline, ohne Konto, ohne Tracker. Übungsbilder sind eigene Abbildungen mit rotem Zielmuskel, keine Einweisung. Core Training gibt Tagespunkte und einen Wochenbonus. Alle Zahlen sind Richtwerte, bei Beschwerden Arzt fragen.</div></div>` + historyCard();
+  <div class="card"><h2>ℹ️ Über die App</h2><div class="sm">Franz Fitness v5 · Plan Woche 1 bis 21. Tag 1 ist Freitag 20.11.2026 mit Einheit A, Ende Sonntag 11.4.2027. Deload in Woche 12 vom 1.2. bis 7.2.2027. Körperfett in den Wochen 4, 8, 12, 16, 20 und 21. Offline, ohne Konto, ohne Tracker. Übungsbilder sind eigene Abbildungen mit rotem Zielmuskel, keine Einweisung. Core Training gibt Tagespunkte und einen Wochenbonus. Alle Zahlen sind Richtwerte, bei Beschwerden Arzt fragen.</div></div>
+  <div class="card" id="credits"><h2>Quellen und Lizenzen</h2><div class="sm">Übungsdaten zu Hauptmuskeln und Nebenmuskeln der Brustübungen: MoveKit, https://movekit.com, Lizenz CC BY 4.0. Die Daten wurden den deutschen Übungsnamen zugeordnet. MoveKit 3D Clips, Poster und Coachingtexte sind nicht Teil dieser freien Lizenz und deshalb nicht eingebunden.</div><div class="sm" style="margin-top:8px">Muskelbilder: gerendert aus human-muscle-rig von Robin Neubauer, Lizenz CC BY 4.0. Angepasst nach BodyParts3D, © The Database Center for Life Science, Lizenz CC BY 4.0, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/. Die Bilder wurden eingefärbt und als PNG gespeichert. Die aktuelle BodyParts3D Lizenz ist CC BY 4.0 und verlangt Namensnennung, keine Weitergabe unter gleichen Bedingungen.</div></div>` + historyCard();
 }
 function historyCard() {
   const a = S.archive;
@@ -1090,6 +1104,7 @@ function guide(id) {
   $("#sheet").innerHTML = `<div class="row sp" style="margin-bottom:8px"><h2 style="margin:0;font-size:22px">${esc(e.name)}</h2><button class="btn sec" data-close style="padding:8px 14px;min-height:48px">Schließen</button></div>
   ${figBlock(id)}
   ${videoLink(id)}
+  ${muscleBlock(e)}
   <div class="grid2 sm" style="margin-top:8px"><div><b>Start:</b> ${esc(e.start)}</div><div><b>Ende:</b> ${esc(e.ende)}</div></div>
   <div class="row wrapc" style="gap:4px;margin:10px 0"><span class="chip">${esc(e.plan)}</span><span class="chip">Sätze ${esc(e.saetze)}</span><span class="chip">${esc(e.wl || "Wdh.")} ${esc(e.wdh)}</span><span class="chip">Pause ${esc(e.pause)}</span><span class="chip g">RIR ${esc(e.rir)}</span></div>
   <h3>So geht's</h3>${e.punkte.map(p => `<div class="li"><span style="color:var(--te)">✓</span><span>${esc(p)}</span></div>`).join("")}
