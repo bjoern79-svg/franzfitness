@@ -166,6 +166,13 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px
 .muscleline{font-size:17px;line-height:1.35;margin:4px 0}
 .muscleline b{display:inline-block;min-width:132px}
 .muscleimg{display:block;width:100%;height:auto;margin-top:10px;border-radius:14px;background:#10151c}
+.muscleanim{margin-top:10px;border-radius:14px;overflow:hidden;background:#f4f1ea}
+.musclevideo,.sheet img.muscleposter{display:block;width:100%;height:auto;margin-top:0;border-radius:0;background:#f4f1ea}
+.sheet img.muscleposter{display:none}
+@media (prefers-reduced-motion: reduce){
+  .sheet video.musclevideo{display:none}
+  .sheet img.muscleposter{display:block}
+}
 .musclelegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:15px;font-weight:700}
 .musclelegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 .musclelegend i.p{background:#d41020}.musclelegend i.s{background:#ff9f43}

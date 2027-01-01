@@ -260,7 +260,12 @@
   "{\"utc\": \"2026-11-23\", \"localDate\": 24, \"localWd\": 2, \"stampD\": 24, \"stampM\": 11, \"stampY\": 2026, \"earlyDate\": 24, \"earlyWd\": 2, \"storedDate\": 24, \"storedWd\": 2, \"rawDay\": 24, \"rawLog\": 20}"
  ],
  [
-  "Service Worker Cache ist franz-fitness-v13",
+  "Service Worker Cache ist franz-fitness-v14",
+  true,
+  ""
+ ],
+ [
+  "Service Worker speichert die Muskelclips",
   true,
   ""
  ],
@@ -500,14 +505,24 @@
   ""
  ],
  [
-  "Schrägbank Anleitung zeigt Muskeln und Bild",
+  "Schrägbank Anleitung zeigt Muskeln und Schleife",
   true,
-  "Schrägbankdrücken Kurzhanteln\nSchließen\nStart An der oberen Brust\nEnde Schräg nach oben\nRot zeigt den Zielmuskel. Tippen vergrößert.\nVideo ansehen\nMuskeln\nHauptmuskeln Brust\nNebenm"
+  "{\"src\": \"muscles/schraegbank.mp4\", \"poster\": \"muscles/schraegbank.png\", \"autoplay\": true, \"loop\": true, \"muted\": true, \"playsinline\": true, \"w\": 330}"
  ],
  [
-  "Butterfly Anleitung zeigt Muskeln und Bild",
+  "Schrägbank zeigt die Schleife ohne doppeltes Standbild",
   true,
-  "Butterfly\nSchließen\nStart Arme weit offen\nEnde Vor der Brust\nRot zeigt den Zielmuskel. Tippen vergrößert.\nVideo ansehen\nMuskeln\nHauptmuskeln Brust\nNebenmuskeln Schultern\nHauptmuske"
+  ""
+ ],
+ [
+  "Butterfly Anleitung zeigt Muskeln und Schleife",
+  true,
+  "{\"src\": \"muscles/fliegende.mp4\", \"poster\": \"muscles/fliegende.png\", \"autoplay\": true, \"loop\": true, \"muted\": true, \"playsinline\": true, \"w\": 330}"
+ ],
+ [
+  "Muskelclips bleiben unter 800 KB",
+  true,
+  ""
  ],
  [
   "Quellenhinweis nennt MoveKit und BodyParts3D",
@@ -523,5 +538,10 @@
   "Keine Fehler in Muskelansicht",
   true,
   ""
+ ],
+ [
+  "Reduzierte Bewegung zeigt das Standbild",
+  true,
+  "{\"video\": \"none\", \"poster\": \"block\", \"src\": \"muscles/schraegbank.png\", \"paused\": true}"
  ]
 ]
