@@ -70,6 +70,8 @@ with sync_playwright() as p:
     sheet = pg.inner_text("#sheet")
     ok("Anleitung mit Bild und Ersatz", "Typische Fehler" in sheet and "Insignia Series Chest Press" in sheet and pg.locator("#sheet img.fig").count() == 1)
     ok("Anleitung groß und mit Stichwort", "An der Brust" in sheet and "Rot zeigt den Zielmuskel" in sheet)
+    ok("Bankdrücken zeigt Hauptmuskel und Muskelbild", "Hauptmuskeln" in sheet and "Brust" in sheet and "Trizeps" in sheet and pg.locator("#sheet img.muscleimg").count() == 1)
+    ok("Bestehender Videolink bleibt in der Anleitung", "Video ansehen" in sheet)
     ok("Jede Übung hat eine eigene Skizze", pg.evaluate("() => FF.exerciseIds().every(id => FF.hasFig(id))"))
     pg.click("[data-close]")
     links = pg.evaluate("""() => [...document.querySelectorAll('a.vlink')].map(a => ({t: a.textContent, h: a.href, target: a.target, rel: a.rel}))""")
@@ -248,7 +250,8 @@ with sync_playwright() as p:
     ok("Gespeicherter lokaler Tag bleibt Dienstag, auch wenn der Zeitstempel in Berlin schon Mittwoch ist", ber["storedDate"] == 24 and ber["storedWd"] == 2 and ber["rawDay"] == 24 and ber["rawLog"] == 20, json.dumps(ber))
     b.close()
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-ok("Service Worker Cache ist franz-fitness-v12", 'const C="franz-fitness-v12"' in sw)
+ok("Service Worker Cache ist franz-fitness-v14", 'const C="franz-fitness-v14"' in sw)
+ok("Service Worker speichert die Muskelclips", "./muscles/schraegbank.mp4" in sw and "./muscles/fliegende.mp4" in sw)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -551,6 +554,76 @@ with sync_playwright() as p:
     ok("Trainingstab bleibt erreichbar", "Franz Fitness" in pg.inner_text("#app") and pg.locator('.nav button.on').get_attribute("data-tab") == "heute")
     ok("Keine Fehler in Tagesfitness", not e4, "; ".join(e4))
     ctx.close()
+    b.close()
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    dev = dict(p.devices["iPhone 13"])
+    ctx = b.new_context(**dev, timezone_id="Europe/Berlin", locale="de-DE")
+    pg = ctx.new_page()
+    e5 = []
+    pg.on("console", lambda m: e5.append(m.type + ": " + m.text) if m.type == "error" else None)
+    pg.on("pageerror", lambda e: e5.append("pageerror: " + str(e)))
+    pg.goto(URL + "?heute=2026-12-28")
+    pg.wait_for_timeout(400)
+    pg.click('[data-tab="heute"]')
+    pg.wait_for_timeout(250)
+    muscles = pg.evaluate("""() => {
+      const ids = ["kh_bank","hs_schraeg","schraegbank","fliegende","brustpresse","multipresse","liegestuetz"];
+      return ids.map(id => {
+        const e = EXDATA.find(x => x.id === id);
+        return {id, mk: e && e.mk, haupt: e && e.haupt, neben: e && e.neben, bild: e && e.muskelbild};
+      });
+    }""")
+    ok("Sieben Brustübungen haben Muskeldaten", all(x["mk"] and x["haupt"] == ["Brust"] and x["neben"] and x["bild"] for x in muscles), json.dumps(muscles, ensure_ascii=False))
+    ok("Butterfly ist Pec Deck und ohne Trizeps", any(x["id"] == "fliegende" and x["mk"] == "machine-pec-fly" and x["neben"] == ["Schultern"] for x in muscles), json.dumps(muscles, ensure_ascii=False))
+    ok("Schrägbankdrücken ist Incline Dumbbell Press", any(x["id"] == "schraegbank" and x["mk"] == "dumbbell-incline-bench-press" for x in muscles))
+    pg.click('[data-guide="schraegbank"]')
+    pg.wait_for_timeout(200)
+    sch = pg.inner_text("#sheet")
+    sch_clip = pg.evaluate("""() => {
+      const v = document.querySelector("#sheet video.musclevideo");
+      const src = v && v.querySelector("source");
+      return v ? {src: src && src.getAttribute("src"), poster: v.getAttribute("poster"), autoplay: v.autoplay, loop: v.loop, muted: v.muted, playsinline: v.hasAttribute("playsinline"), w: v.getBoundingClientRect().width} : null;
+    }""")
+    ok("Schrägbank Anleitung zeigt Muskeln und Schleife", "Schrägbankdrücken Kurzhanteln" in sch and "Hauptmuskeln" in sch and "Schultern" in sch and sch_clip and sch_clip["src"] == "muscles/schraegbank.mp4" and sch_clip["poster"] == "muscles/schraegbank.png" and sch_clip["autoplay"] and sch_clip["loop"] and sch_clip["muted"] and sch_clip["playsinline"] and sch_clip["w"] > 280, json.dumps(sch_clip))
+    ok("Schrägbank zeigt die Schleife ohne doppeltes Standbild", pg.evaluate("""() => getComputedStyle(document.querySelector('#sheet img.muscleposter')).display""") == "none" and pg.locator("#sheet video.musclevideo").count() == 1)
+    pg.click("[data-close]")
+    pg.click('[data-guide="fliegende"]')
+    pg.wait_for_timeout(200)
+    fly = pg.inner_text("#sheet")
+    fly_clip = pg.evaluate("""() => {
+      const v = document.querySelector("#sheet video.musclevideo");
+      const src = v && v.querySelector("source");
+      return v ? {src: src && src.getAttribute("src"), poster: v.getAttribute("poster"), autoplay: v.autoplay, loop: v.loop, muted: v.muted, playsinline: v.hasAttribute("playsinline"), w: v.getBoundingClientRect().width} : null;
+    }""")
+    ok("Butterfly Anleitung zeigt Muskeln und Schleife", "Butterfly" in fly and "Hauptmuskeln" in fly and "Schultern" in fly and "Trizeps" not in fly.split("Nebenmuskeln")[1].split("Muskelbild")[0] and fly_clip and fly_clip["src"] == "muscles/fliegende.mp4" and fly_clip["poster"] == "muscles/fliegende.png" and fly_clip["autoplay"] and fly_clip["loop"] and fly_clip["muted"] and fly_clip["playsinline"] and fly_clip["w"] > 280, json.dumps(fly_clip))
+    pg.click("[data-close]")
+    ok("Muskelclips bleiben unter 800 KB", (ROOT / "muscles" / "schraegbank.mp4").stat().st_size < 800 * 1024 and (ROOT / "muscles" / "fliegende.mp4").stat().st_size < 800 * 1024)
+    pg.click('[data-tab="mehr"]')
+    pg.wait_for_timeout(200)
+    credits = pg.inner_text("#credits")
+    ok("Quellenhinweis nennt MoveKit und BodyParts3D", "MoveKit" in credits and "CC BY 4.0" in credits and "BodyParts3D" in credits and "human-muscle-rig" in credits, credits[:240])
+    ok("Keine MoveKit Clip URL in der App", "previews.movekit.com" not in pg.content())
+    ok("Keine Fehler in Muskelansicht", not e5, "; ".join(e5))
+    ctx.close()
+    ctxr = b.new_context(**dev, timezone_id="Europe/Berlin", locale="de-DE", reduced_motion="reduce")
+    pgr = ctxr.new_page()
+    pgr.goto(URL + "?heute=2026-12-28")
+    pgr.wait_for_timeout(400)
+    pgr.click('[data-tab="heute"]')
+    pgr.wait_for_timeout(200)
+    pgr.click('[data-guide="schraegbank"]')
+    pgr.wait_for_timeout(250)
+    red = pgr.evaluate("""() => {
+      const v = document.querySelector("#sheet video.musclevideo");
+      const img = document.querySelector("#sheet img.muscleposter");
+      const vs = v ? getComputedStyle(v) : null;
+      const is_ = img ? getComputedStyle(img) : null;
+      return {video: vs && vs.display, poster: is_ && is_.display, src: img && img.getAttribute("src"), paused: v ? v.paused : null};
+    }""")
+    ok("Reduzierte Bewegung zeigt das Standbild", red["video"] == "none" and red["poster"] == "block" and red["src"] == "muscles/schraegbank.png" and red["paused"] is True, json.dumps(red))
+    ctxr.close()
     b.close()
 
 print("\n%d von %d bestanden" % (sum(r[1] for r in res), len(res)))

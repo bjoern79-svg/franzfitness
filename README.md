@@ -23,7 +23,7 @@ Karte 15, Life Fitness Geräte plus Freihantel, Ganzkörper A und B.
 7. **Mehr**: Samstag oder Sonntag als dritter Tag ab Woche 2, Einheiten verschieben, Export, Import, Zurücksetzen.
 
 ## Daten
-Trainingsdaten liegen im `localStorage` des Browsers (Schlüssel `franz-fitness-app-v1`, unverändert, damit vorhandene Einträge erhalten bleiben). Einträge vor dem 20.11.2026 bleiben unter Frühere Einträge und zählen nicht als Programmtage. Tagesfitness Werte liegen in `data/tagesfitness.json` und werden beim Bauen in `index.html` übernommen. Der Offline Cache heißt `franz-fitness-v12`.
+Trainingsdaten liegen im `localStorage` des Browsers (Schlüssel `franz-fitness-app-v1`, unverändert, damit vorhandene Einträge erhalten bleiben). Einträge vor dem 20.11.2026 bleiben unter Frühere Einträge und zählen nicht als Programmtage. Tagesfitness Werte liegen in `data/tagesfitness.json` und werden beim Bauen in `index.html` übernommen. Der Offline Cache heißt `franz-fitness-v14`.
 
 Übungsbilder sind eigene Abbildungen (Start und Ende, Zielmuskel rot) und liegen als WebP im Offline Cache. Core Training gibt 20 XP pro Tag, 50 XP ab dem Wochenziel (Woche 1: 2 Tage, danach 4) und 20 XP extra am Strecktag. Der Pausentimer zeigt große Ziffern, mit Vollbild und Wachhalten, wenn der Browser das kann.
 

@@ -110,6 +110,16 @@
   ""
  ],
  [
+  "Bankdrücken zeigt Hauptmuskel und Muskelbild",
+  true,
+  ""
+ ],
+ [
+  "Bestehender Videolink bleibt in der Anleitung",
+  true,
+  ""
+ ],
+ [
   "Jede Übung hat eine eigene Skizze",
   true,
   ""
@@ -250,7 +260,12 @@
   "{\"utc\": \"2026-11-23\", \"localDate\": 24, \"localWd\": 2, \"stampD\": 24, \"stampM\": 11, \"stampY\": 2026, \"earlyDate\": 24, \"earlyWd\": 2, \"storedDate\": 24, \"storedWd\": 2, \"rawDay\": 24, \"rawLog\": 20}"
  ],
  [
-  "Service Worker Cache ist franz-fitness-v12",
+  "Service Worker Cache ist franz-fitness-v14",
+  true,
+  ""
+ ],
+ [
+  "Service Worker speichert die Muskelclips",
   true,
   ""
  ],
@@ -473,5 +488,60 @@
   "Keine Fehler in Tagesfitness",
   true,
   ""
+ ],
+ [
+  "Sieben Brustübungen haben Muskeldaten",
+  true,
+  "[{\"id\": \"kh_bank\", \"mk\": \"dumbbell-bench-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Trizeps\", \"Schultern\"], \"bild\": \"muscles/kh_bank.png\"}, {\"id\": \"hs_schraeg\", \"mk\": \"incline-machine-chest-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\", \"Trizeps\"], \"bild\": \"muscles/hs_schraeg.png\"}, {\"id\": \"schraegbank\", \"mk\": \"dumbbell-incline-bench-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\", \"Trizeps\"], \"bild\": \"muscles/schraegbank.png\"}, {\"id\": \"fliegende\", \"mk\": \"machine-pec-fly\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\"], \"bild\": \"muscles/fliegende.png\"}, {\"id\": \"brustpresse\", \"mk\": \"machine-chest-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Trizeps\", \"Schultern\"], \"bild\": \"muscles/brustpresse.png\"}, {\"id\": \"multipresse\", \"mk\": \"smith-machine-bench-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Trizeps\", \"Schultern\"], \"bild\": \"muscles/multipresse.png\"}, {\"id\": \"liegestuetz\", \"mk\": \"push-up\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\", \"Trizeps\"], \"bild\": \"muscles/liegestuetz.png\"}]"
+ ],
+ [
+  "Butterfly ist Pec Deck und ohne Trizeps",
+  true,
+  "[{\"id\": \"kh_bank\", \"mk\": \"dumbbell-bench-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Trizeps\", \"Schultern\"], \"bild\": \"muscles/kh_bank.png\"}, {\"id\": \"hs_schraeg\", \"mk\": \"incline-machine-chest-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\", \"Trizeps\"], \"bild\": \"muscles/hs_schraeg.png\"}, {\"id\": \"schraegbank\", \"mk\": \"dumbbell-incline-bench-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\", \"Trizeps\"], \"bild\": \"muscles/schraegbank.png\"}, {\"id\": \"fliegende\", \"mk\": \"machine-pec-fly\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\"], \"bild\": \"muscles/fliegende.png\"}, {\"id\": \"brustpresse\", \"mk\": \"machine-chest-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Trizeps\", \"Schultern\"], \"bild\": \"muscles/brustpresse.png\"}, {\"id\": \"multipresse\", \"mk\": \"smith-machine-bench-press\", \"haupt\": [\"Brust\"], \"neben\": [\"Trizeps\", \"Schultern\"], \"bild\": \"muscles/multipresse.png\"}, {\"id\": \"liegestuetz\", \"mk\": \"push-up\", \"haupt\": [\"Brust\"], \"neben\": [\"Schultern\", \"Trizeps\"], \"bild\": \"muscles/liegestuetz.png\"}]"
+ ],
+ [
+  "Schrägbankdrücken ist Incline Dumbbell Press",
+  true,
+  ""
+ ],
+ [
+  "Schrägbank Anleitung zeigt Muskeln und Schleife",
+  true,
+  "{\"src\": \"muscles/schraegbank.mp4\", \"poster\": \"muscles/schraegbank.png\", \"autoplay\": true, \"loop\": true, \"muted\": true, \"playsinline\": true, \"w\": 330}"
+ ],
+ [
+  "Schrägbank zeigt die Schleife ohne doppeltes Standbild",
+  true,
+  ""
+ ],
+ [
+  "Butterfly Anleitung zeigt Muskeln und Schleife",
+  true,
+  "{\"src\": \"muscles/fliegende.mp4\", \"poster\": \"muscles/fliegende.png\", \"autoplay\": true, \"loop\": true, \"muted\": true, \"playsinline\": true, \"w\": 330}"
+ ],
+ [
+  "Muskelclips bleiben unter 800 KB",
+  true,
+  ""
+ ],
+ [
+  "Quellenhinweis nennt MoveKit und BodyParts3D",
+  true,
+  "Quellen und Lizenzen\nÜbungsdaten zu Hauptmuskeln und Nebenmuskeln der Brustübungen: MoveKit, https://movekit.com, Lizenz CC BY 4.0. Die Daten wurden den deutschen Übungsnamen zugeordnet. MoveKit 3D Clips, Poster und Coachingtexte sind nicht"
+ ],
+ [
+  "Keine MoveKit Clip URL in der App",
+  true,
+  ""
+ ],
+ [
+  "Keine Fehler in Muskelansicht",
+  true,
+  ""
+ ],
+ [
+  "Reduzierte Bewegung zeigt das Standbild",
+  true,
+  "{\"video\": \"none\", \"poster\": \"block\", \"src\": \"muscles/schraegbank.png\", \"paused\": true}"
  ]
 ]

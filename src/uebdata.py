@@ -2,6 +2,10 @@ import json
 EX = json.loads(r'''[
  {
   "id": "brustpresse",
+  "mk": "machine-chest-press",
+  "haupt": ["Brust"],
+  "neben": ["Trizeps", "Schultern"],
+  "muskelbild": "muscles/brustpresse.png",
   "name": "Brustpresse Maschine (flach)",
   "grp": "brust",
   "plan": "Ersatz für Kurzhantel Bankdrücken flach",
@@ -34,6 +38,11 @@ EX = json.loads(r'''[
  },
  {
   "id": "schraegbank",
+  "mk": "dumbbell-incline-bench-press",
+  "haupt": ["Brust"],
+  "neben": ["Schultern", "Trizeps"],
+  "muskelbild": "muscles/schraegbank.png",
+  "muskelclip": "muscles/schraegbank.mp4",
   "name": "Schrägbankdrücken Kurzhanteln",
   "grp": "brust",
   "plan": "Einheit B1",
@@ -66,6 +75,10 @@ EX = json.loads(r'''[
  },
  {
   "id": "multipresse",
+  "mk": "smith-machine-bench-press",
+  "haupt": ["Brust"],
+  "neben": ["Trizeps", "Schultern"],
+  "muskelbild": "muscles/multipresse.png",
   "name": "Flachbankdrücken Multipresse",
   "grp": "brust",
   "plan": "Einheit B1",
@@ -97,6 +110,11 @@ EX = json.loads(r'''[
  },
  {
   "id": "fliegende",
+  "mk": "machine-pec-fly",
+  "haupt": ["Brust"],
+  "neben": ["Schultern"],
+  "muskelbild": "muscles/fliegende.png",
+  "muskelclip": "muscles/fliegende.mp4",
   "name": "Butterfly",
   "grp": "brust",
   "plan": "Einheit B2",
@@ -460,6 +478,10 @@ EX = json.loads(r'''[
  },
  {
   "id": "liegestuetz",
+  "mk": "push-up",
+  "haupt": ["Brust"],
+  "neben": ["Schultern", "Trizeps"],
+  "muskelbild": "muscles/liegestuetz.png",
   "name": "Liegestütze",
   "grp": "hotel",
   "plan": "Hotel Workout",
@@ -581,6 +603,10 @@ EX = json.loads(r'''[
  },
  {
   "id": "kh_bank",
+  "mk": "dumbbell-bench-press",
+  "haupt": ["Brust"],
+  "neben": ["Trizeps", "Schultern"],
+  "muskelbild": "muscles/kh_bank.png",
   "name": "Kurzhantel Bankdrücken flach",
   "grp": "brust",
   "plan": "Einheit A1",
@@ -613,6 +639,10 @@ EX = json.loads(r'''[
  },
  {
   "id": "hs_schraeg",
+  "mk": "incline-machine-chest-press",
+  "haupt": ["Brust"],
+  "neben": ["Schultern", "Trizeps"],
+  "muskelbild": "muscles/hs_schraeg.png",
   "name": "Schrägpresse scheibenbeladen",
   "grp": "brust",
   "plan": "Einheit A2",
